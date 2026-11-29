@@ -115,17 +115,27 @@ func _run() -> void:
 	_update_display(grid)
 	
 	
-	#print("\nDetermining door positions...")
-	#print("==============================\n")
-	#var door_indices : Array[int] = _calculate_door_positions(grid, path_array, maze_config.num_doors)
-	#var door_positions : Array[Vector2i] = []
-	#for idx in door_indices:
-		#var door_pos : Vector2i = path_array[idx]
-		#door_positions.append(door_pos)
-		#grid[door_pos.y][door_pos.x] = TileType.DOOR
-	#print("Door indices: ", str(door_indices))
-	#print("Door positions: ", str(door_positions))
+	print("\nDetermining door positions...")
+	print("==============================\n")
+	var door_indices : Array[int] = _calculate_door_positions(grid, path_array, maze_config.num_doors)
+	var door_positions : Array[Vector2i] = []
+	for idx in door_indices:
+		var door_pos : Vector2i = path_array[idx]
+		door_positions.append(door_pos)
+		grid[door_pos.y][door_pos.x] = TileType.DOOR
+	print("Door indices: ", str(door_indices))
+	print("Door positions: ", str(door_positions))
 	#print_grid(grid)
+	_update_display(grid)
+
+	var maze_regions : Array[MazeRegion] = _build_regions(path_array, door_indices)
+	for region : MazeRegion in maze_regions:
+		_grow_region_branches(grid, region, rng, 2, 5)
+		for pos in region.branch_tiles:
+			grid[pos.y][pos.x] = TileType.FLOOR
+	
+	_update_display(grid)
+	
 
 
 	#print("\nAdding branches...")
@@ -268,7 +278,6 @@ func _carve_main_path(grid: Array[Array], start: Vector2i, exit: Vector2i, min_p
 	return path
 
 
-
 func _calculate_door_positions(grid: Array[Array], path: Array[Vector2i], door_count: int) -> Array[int]:
 	var door_indices : Array[int] = []
 	if door_count <= 0 or path.size() < 3 or grid.is_empty():
@@ -336,7 +345,7 @@ func _is_wall_at(grid: Array[Array], pos: Vector2i) -> bool:
 	return grid[pos.y][pos.x] == TileType.WALL
 
 
-func _build_regions(path: Array[Vector2i], door_indices: Array[int]) -> Array:
+func _build_regions(path: Array[Vector2i], door_indices: Array[int]) -> Array[MazeRegion]:
 	var regions : Array[MazeRegion] = []
 	var start_idx : int = 0
 	for i in range(door_indices.size()):
@@ -442,26 +451,6 @@ func _add_extra_branches(grid: Array[Array], branch_count: int) -> void:
 
 func print_grid(grid: Array[Array]) -> void:
 	print(export_text(grid))
-
-
-func place_doors(grid: Array[Array], path: Array[Vector2i], min_doors: int, max_doors: int, _min_door_spacing: int) -> Array:
-	var doors : Array[Dictionary] = []
-	var count = randi_range(min_doors, max_doors)
-	for i in range(count):
-		var fraction : float = float(i + 1) / float(count + 1)
-		var path_index : int = int(fraction * path.size())
-		var pos : Vector2i = path[path_index]
-		grid[pos.y][pos.x] = "D"
-		doors.append({
-			"position": pos,
-			"path_index": path_index
-		})
-	return doors
-
-
-
-
-
 
 
 

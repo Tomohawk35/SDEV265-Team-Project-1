@@ -29,9 +29,11 @@ class_name MazeConfig
 @export var minimum_solution_length : int = 20
 
 @export_group("Maze Data")
-@export var start_position : Vector2i
-@export var exit_position : Vector2i
-@export var num_doors : int
+@export var start_position : Vector2i = Vector2i(-1, -1)
+@export var exit_position : Vector2i = Vector2i(-1, -1)
+@export var num_doors : int = -1
+@export var door_indices : Array[int] = []
+@export var door_positions : Array[Vector2i] = []
 @export var regions : Array[MazeRegion] = []
 @export var maze_grid : Array[Array] = []
 
@@ -40,7 +42,7 @@ func _init(_difficulty: int = 1) -> void:
 	difficulty = _difficulty
 	width = 25 + randi_range(2, 5) * difficulty
 	height = 25 + randi_range(2, 5) * difficulty
-	num_doors = (difficulty - 1)
+	num_doors = (difficulty)
 
 	#const MIN_DIST_BETWEEN_START_AND_EXIT : int = 4
 #const MIN_PATH_LENGTH : int = 15
