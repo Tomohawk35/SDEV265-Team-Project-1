@@ -39,39 +39,66 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1551189603]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=141014248]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1551189603]
 layout_mode = 2
 text = "Difficulty:"
+
+[node name="DifficultyLabel" type="Label" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=442232534]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1"
+
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1711689439]
+layout_mode = 2
+
+[node name="UpDifficultyButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1900459465]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+"
+
+[node name="DownDifficultyButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1111030724]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"
 
 [node name="GenerateButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=280734572]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Generate"
 
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=347909970]
+layout_mode = 2
+
+[node name="CreateGridButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1645402888]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Create Grid"
+
+[node name="AddStartAndExitButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1449735007]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add Start and Exit
+"
+
+[node name="AddMainPathButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1667545536]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add Main Path"
+
+[node name="CreateGridButton4" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=473672197]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CreateGridButton5" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1334224337]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1625345577]
 layout_mode = 2
 theme_override_constants/separation = 8
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=141014248]
-layout_mode = 2
-
-[node name="DifficultyLabel" type="Label" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=442232534]
-unique_name_in_owner = true
-layout_mode = 2
-text = "1"
-
-[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1711689439]
-layout_mode = 2
-
-[node name="UpDifficultyButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1900459465]
-unique_name_in_owner = true
-layout_mode = 2
-text = "+"
-
-[node name="DownDifficultyButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1111030724]
-unique_name_in_owner = true
-layout_mode = 2
-text = "-"
 
 [node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=349201148]
 layout_mode = 2

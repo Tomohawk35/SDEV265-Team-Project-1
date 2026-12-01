@@ -33,28 +33,10 @@ const MIN_PATH_LENGTH : int = 15
 const MOVE_TOWARDS_EXIT_PROBABILITY : float = 0.55
 
 
-static func generate_maze_config(_difficulty: int = 1, min_dist_between_start_and_exit: int = 15) -> MazeConfig:
+static func generate_maze_config(_difficulty: int = 1) -> MazeConfig:
 	var maze_config : MazeConfig = MazeConfig.new(_difficulty)
 	if maze_config.randomize_seed:
 		maze_config.maze_seed = roundi(Time.get_unix_time_from_system())
-
-	# var rng : RandomNumberGenerator = RandomNumberGenerator.new()
-	# rng.seed = maze_config.maze_seed
-
-	# print("\nDetermining start and exit...")
-	# print("==============================\n")
-	# var start_and_end_points : Dictionary[String, Vector2i] = choose_start_and_exit(maze_config.width, maze_config.height, min_dist_between_start_and_exit, rng)
-	# # print(start_and_end_points)
-	# maze_config.start_position = start_and_end_points["start"]
-	# maze_config.exit_position = start_and_end_points["exit"]
-	
-	# print("\nGenerating grid wall...")
-	# print("==============================\n")
-	# var grid : Array[Array] = _create_grid(maze_config.width, maze_config.height)
-	
-	# grid[maze_config.start_position.y][maze_config.start_position.x] = TileType.START
-	# grid[maze_config.exit_position.y][maze_config.exit_position.x] = TileType.EXIT
-	# print_grid(grid)
 	_create_grid(maze_config)
 	return maze_config
 
@@ -77,20 +59,28 @@ static func get_random_edge_cell(width: int, height: int, rng: RandomNumberGener
 
 # static func choose_start_and_exit(width: int, height: int, min_edge_distance: int, rng: RandomNumberGenerator) -> Dictionary[String, Vector2i]:
 static func choose_start_and_exit(config: MazeConfig, min_edge_distance: int) -> void:
-	config.start_position = Vector2i.ONE * -1 
-	config.exit_position = Vector2i.ONE * -1 
+	if config.start_position != -Vector2i.ONE:
+		config.maze_grid[config.start_position.y][config.start_position.x] = TileType.WALL
+	config.start_position = -Vector2i.ONE
+
+	if config.exit_position != -Vector2i.ONE:
+		config.maze_grid[config.exit_position.y][config.exit_position.x] = TileType.WALL
+	config.exit_position = -Vector2i.ONE
+
 	var rng : RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = config.maze_seed
+	# rng.seed = config.maze_seed
 	var start : Vector2i = get_random_edge_cell(config.width, config.height, rng)
 	var exit: Vector2i
 	var iteration_count : int = 0
 	while iteration_count < 101:
-		exit = get_random_edge_cell(width, height, rng)
+		exit = get_random_edge_cell(config.width, config.height, rng)
 		if (absi(start.x - exit.x) + absi(start.y - exit.y)) >= min_edge_distance:
 			break
 	if iteration_count < 101:
 		config.start_position = start
 		config.exit_position = exit
+		config.maze_grid[config.start_position.y][config.start_position.x] = TileType.START
+		config.maze_grid[config.exit_position.y][config.exit_position.x] = TileType.EXIT
 	# return {
 	# 	"start": start,
 	# 	"exit": exit
@@ -109,14 +99,29 @@ static func _create_grid(config: MazeConfig) -> void:
 	# return grid
 
 
+const ITERATION_LIMIT : int = 300
+
 # static func _carve_main_path(grid: Array[Array], start: Vector2i, exit: Vector2i, min_path_length: int, rng: RandomNumberGenerator) -> Array[Vector2i]:
 static func carve_main_path(config: MazeConfig, min_path_length: int) -> void:
+	if config.start_position == -Vector2i.ONE or config.exit_position == -Vector2i.ONE:
+		return
+	
+	if config.main_path.size() > 0:
+		for pos in config.main_path:
+			config.maze_grid[pos.y][pos.x] = TileType.WALL
+			config.maze_grid[config.start_position.y][config.start_position.x] = TileType.START
+			config.maze_grid[config.exit_position.y][config.exit_position.x] = TileType.EXIT
+		config.main_path = []
+
 	var path : Array[Vector2i] = [config.start_position]
 	var current_pos : Vector2i = config.start_position
 	var bad_pos : Vector2i
 	var iterations : int = 0
 
-	while iterations < 100:
+	var rng : RandomNumberGenerator = RandomNumberGenerator.new()
+	# rng.seed = config.maze_seed
+
+	while iterations < ITERATION_LIMIT:
 		#print("Current Position: ", str(current_pos))
 		# iterations += 1
 
@@ -175,9 +180,6 @@ static func carve_main_path(config: MazeConfig, min_path_length: int) -> void:
 		
 		var next : Vector2i
 		
-		var rng : RandomNumberGenerator = RandomNumberGenerator.new()
-		rng.seed = config.maze_seed
-
 		# Move towards exit 70% of the time
 		if candidates.size() == 1:
 			next = candidates[0]
@@ -197,11 +199,12 @@ static func carve_main_path(config: MazeConfig, min_path_length: int) -> void:
 
 		iterations += 1
 	
-	if iterations == 100:
+	if iterations == ITERATION_LIMIT:
+		path.clear()
+		config.main_path = path
+	else:
+		config.main_path = path
 		for pos in path:
-			grid[pos.y][pos.x] = TileType.FLOOR
-		grid[start.y][start.x] = TileType.START
-		grid[exit.y][exit.x] = TileType.EXIT
-		path = []
-	
-	return path
+			config.maze_grid[pos.y][pos.x] = TileType.FLOOR
+		config.maze_grid[config.start_position.y][config.start_position.x] = TileType.START
+		config.maze_grid[config.exit_position.y][config.exit_position.x] = TileType.EXIT

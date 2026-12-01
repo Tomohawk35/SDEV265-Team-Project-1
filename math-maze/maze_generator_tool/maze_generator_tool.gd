@@ -35,7 +35,7 @@ const MIN_DIST_BETWEEN_START_AND_EXIT : int = 15
 const MIN_PATH_LENGTH : int = 15
 const MOVE_TOWARDS_EXIT_PROBABILITY : float = 0.55
 
-
+var config : MazeConfig
 var difficulty : int = 1
 var guaranteed_keys_per_zone : int = 1
 
@@ -44,12 +44,18 @@ var guaranteed_keys_per_zone : int = 1
 @onready var up_difficulty_button: Button = %UpDifficultyButton
 @onready var down_difficulty_button: Button = %DownDifficultyButton
 @onready var grid_layout_display: RichTextLabel = %GridLayoutDisplay
+@onready var create_grid_button: Button = %CreateGridButton
+@onready var add_start_and_exit_button: Button = %AddStartAndExitButton
+@onready var add_main_path_button: Button = %AddMainPathButton
 
 func _ready() -> void:
 	difficulty_label.text = str(difficulty)
-	generate_button.pressed.connect(_on_generate_button_pressed)
+	generate_button.pressed.connect(generate_full_maze)
 	up_difficulty_button.pressed.connect(_on_up_difficulty_button_pressed)
 	down_difficulty_button.pressed.connect(_on_down_difficulty_button_pressed)
+	create_grid_button.pressed.connect(generate_maze_config)
+	add_start_and_exit_button.pressed.connect(add_start_and_exit)
+	add_main_path_button.pressed.connect(add_path)
 
 
 func _on_generate_button_pressed() -> void:
@@ -68,6 +74,31 @@ func _on_down_difficulty_button_pressed() -> void:
 
 func _update_display(grid: Array[Array]) -> void:
 	grid_layout_display.text = export_text(grid)
+
+
+func generate_full_maze() -> void:
+	config = MazeGenerator.generate_maze_config(difficulty)
+	MazeGenerator.choose_start_and_exit(config, MIN_DIST_BETWEEN_START_AND_EXIT)
+	_update_display(config.maze_grid)
+
+
+func generate_maze_config() -> void:
+	config = MazeGenerator.generate_maze_config(difficulty)
+	_update_display(config.maze_grid)
+
+
+func add_start_and_exit() -> void:
+	if config == null:
+		return
+	MazeGenerator.choose_start_and_exit(config, MIN_DIST_BETWEEN_START_AND_EXIT)
+	_update_display(config.maze_grid)
+
+
+func add_path() -> void:
+	if config == null:
+		return
+	MazeGenerator.carve_main_path(config, MIN_PATH_LENGTH)
+	_update_display(config.maze_grid)
 
 
 func _run() -> void:

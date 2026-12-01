@@ -1,0 +1,31 @@
+Date: November 30, 2026
+Time: 8:00 PM EST
+Recorder: Tyler Howard
+
+
+Attendees:
+	Tyler Howard
+	Andrew Smith
+	Alex Sampson
+	Jalen Gillespie
+    Tyler Mathes
+
+
+Agenda: 
+	Discuss code and next tasks
+
+
+General Updates:
+	Andrew will be out the remainder of this week
+	Alex will be out Dec 6 - Dec 13
+	Thanksgiving week was busy for everyone. We will focus on code and getting the game done.
+
+
+Action Items (Description / Assignee):
+	Andrew: Create a heart and score icon for the UI
+	Tyler M: Adding the lives and score to the player HUD and working on main menu.
+	Alex: Adding additional difficulty levels (total 1-10), adding an infinite scaling question generator
+	Tyler H: Finish up procedural generation and start piecing together game
+	Morgan / Jalen : Look ahead at final assignments and start putting together docs needed. 
+	EVERYONE: Look at and revise the Project Plan based on the feedback. We will need to turn in an updated version.
+	

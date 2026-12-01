@@ -31,6 +31,7 @@ class_name MazeConfig
 @export_group("Maze Data")
 @export var start_position : Vector2i = Vector2i(-1, -1)
 @export var exit_position : Vector2i = Vector2i(-1, -1)
+@export var main_path : Array[Vector2i]
 @export var num_doors : int = -1
 @export var door_indices : Array[int] = []
 @export var door_positions : Array[Vector2i] = []
