@@ -64,12 +64,17 @@ func generate_problem(level):
 
 		4:
 			# Three-number subtraction (1-10, no negatives)
-			num1 = randi() % 10 + 10
-			num2 = randi() % 10 + 1
-			num3 = randi() % (num1 - num2) + 1
 
-			correct_answer = num1 - num2 - num3
-			question_label.text = "What is " + str(num1) + " - " + str(num2) + " - " + str(num3) + "?"
+			while true:
+				num1 = randi() % 10 + 1
+				num2 = randi() % 10 + 1
+				num3 = randi() % 10 + 1
+
+				correct_answer = num1 - num2 - num3
+
+				if correct_answer >= 0:
+					question_label.text = "What is " + str(num1) + " - " + str(num2) + " - " + str(num3) + "?"
+					break
 
 		5:
 			# Mixed addition/subtraction (1-20, no negatives)
@@ -186,12 +191,16 @@ func generate_endless_problem(level: int) -> void:
 				question_label.text = "What is %d + %d + %d?" % [num1, num2, num3]
 
 			else:
-				num1 = randi_range(2, num_cap)
-				num2 = randi_range(1, num1)
-				num3 = randi_range(1, num1 - num2 + 1)
+				while true:
+					num1 = randi_range(1, num_cap)
+					num2 = randi_range(1, num_cap)
+					num3 = randi_range(1, num_cap)
 
-				correct_answer = num1 - num2 - num3
-				question_label.text = "What is %d - %d - %d?" % [num1, num2, num3]
+					correct_answer = num1 - num2 - num3
+
+					if correct_answer >= 0:
+						question_label.text = "What is %d - %d - %d?" % [num1, num2, num3]
+						break
 
 		4:
 			# Three Number Addition and Subtraction
