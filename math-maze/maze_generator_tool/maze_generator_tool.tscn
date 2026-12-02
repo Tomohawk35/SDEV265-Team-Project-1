@@ -88,13 +88,15 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Add Main Path"
 
-[node name="CreateGridButton4" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=473672197]
+[node name="AddDoorsButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=473672197]
 unique_name_in_owner = true
 layout_mode = 2
+text = "Add Doors"
 
-[node name="CreateGridButton5" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1334224337]
+[node name="BuildRegionsButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1334224337]
 unique_name_in_owner = true
 layout_mode = 2
+text = "Build Regions"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1625345577]
 layout_mode = 2

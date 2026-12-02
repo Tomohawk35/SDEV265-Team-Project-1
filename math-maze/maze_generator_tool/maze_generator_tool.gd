@@ -47,6 +47,8 @@ var guaranteed_keys_per_zone : int = 1
 @onready var create_grid_button: Button = %CreateGridButton
 @onready var add_start_and_exit_button: Button = %AddStartAndExitButton
 @onready var add_main_path_button: Button = %AddMainPathButton
+@onready var add_doors_button: Button = %AddDoorsButton
+@onready var build_regions_button: Button = %BuildRegionsButton
 
 func _ready() -> void:
 	difficulty_label.text = str(difficulty)
@@ -56,6 +58,8 @@ func _ready() -> void:
 	create_grid_button.pressed.connect(generate_maze_config)
 	add_start_and_exit_button.pressed.connect(add_start_and_exit)
 	add_main_path_button.pressed.connect(add_path)
+	add_doors_button.pressed.connect(determine_door_positions)
+	build_regions_button.pressed.connect(add_regions)
 
 
 func _on_generate_button_pressed() -> void:
@@ -79,6 +83,9 @@ func _update_display(grid: Array[Array]) -> void:
 func generate_full_maze() -> void:
 	config = MazeGenerator.generate_maze_config(difficulty)
 	MazeGenerator.choose_start_and_exit(config, MIN_DIST_BETWEEN_START_AND_EXIT)
+	MazeGenerator.carve_main_path(config, MIN_PATH_LENGTH)
+	MazeGenerator.determine_door_positions(config)
+	MazeGenerator.build_regions(config)
 	_update_display(config.maze_grid)
 
 
@@ -101,71 +108,82 @@ func add_path() -> void:
 	_update_display(config.maze_grid)
 
 
+func determine_door_positions() -> void:
+	MazeGenerator.determine_door_positions(config)
+	_update_display(config.maze_grid)
+
+
+func add_regions() -> void:
+	MazeGenerator.build_regions(config)
+	_update_display(config.maze_grid)
+
+
+
 func _run() -> void:
-	var maze_config : MazeConfig = MazeConfig.new(difficulty)
-	if maze_config.randomize_seed:
-		maze_config.maze_seed = roundi(Time.get_unix_time_from_system())
+	# var maze_config : MazeConfig = MazeConfig.new(difficulty)
+	# if maze_config.randomize_seed:
+	# 	maze_config.maze_seed = roundi(Time.get_unix_time_from_system())
 
-	var rng : RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = maze_config.maze_seed
+	# var rng : RandomNumberGenerator = RandomNumberGenerator.new()
+	# rng.seed = maze_config.maze_seed
 
-	print("\nDetermining start and exit...")
-	print("==============================\n")
-	var start_and_end_points : Dictionary[String, Vector2i] = choose_start_and_exit(maze_config.width, maze_config.height, MIN_DIST_BETWEEN_START_AND_EXIT, rng)
-	# print(start_and_end_points)
-	maze_config.start_position = start_and_end_points["start"]
-	maze_config.exit_position = start_and_end_points["exit"]
+	# print("\nDetermining start and exit...")
+	# print("==============================\n")
+	# var start_and_end_points : Dictionary[String, Vector2i] = choose_start_and_exit(maze_config.width, maze_config.height, MIN_DIST_BETWEEN_START_AND_EXIT, rng)
+	# # print(start_and_end_points)
+	# maze_config.start_position = start_and_end_points["start"]
+	# maze_config.exit_position = start_and_end_points["exit"]
 	
-	print("\nGenerating grid wall...")
-	print("==============================\n")
-	var grid : Array[Array] = _create_grid(maze_config.width, maze_config.height)
+	# print("\nGenerating grid wall...")
+	# print("==============================\n")
+	# var grid : Array[Array] = _create_grid(maze_config.width, maze_config.height)
 	
-	grid[maze_config.start_position.y][maze_config.start_position.x] = TileType.START
-	grid[maze_config.exit_position.y][maze_config.exit_position.x] = TileType.EXIT
-	# print_grid(grid)
-	_update_display(grid)
-	
-	
-	print("\nCarving main path...")
-	print("==============================\n")
-	var path_array : Array[Vector2i] = _carve_main_path(grid, maze_config.start_position, maze_config.exit_position, maze_config.minimum_solution_length, rng)
-	if path_array.is_empty():
-		print("Generation failed. Exiting.")
-		_update_display(grid)
-		grid_layout_display.text = "Layout generation failed.\n" + grid_layout_display.text
-		return
-	else:
-		print("Path generated...\n")
-	
-	for pos in path_array:
-		grid[pos.y][pos.x] = TileType.FLOOR
-		grid[maze_config.start_position.y][maze_config.start_position.x] = TileType.START
-		grid[maze_config.exit_position.y][maze_config.exit_position.x] = TileType.EXIT
-	
-	# print_grid(grid)
-	_update_display(grid)
+	# grid[maze_config.start_position.y][maze_config.start_position.x] = TileType.START
+	# grid[maze_config.exit_position.y][maze_config.exit_position.x] = TileType.EXIT
+	# # print_grid(grid)
+	# _update_display(grid)
 	
 	
-	print("\nDetermining door positions...")
-	print("==============================\n")
-	var door_indices : Array[int] = _calculate_door_positions(grid, path_array, maze_config.num_doors)
-	var door_positions : Array[Vector2i] = []
-	for idx in door_indices:
-		var door_pos : Vector2i = path_array[idx]
-		door_positions.append(door_pos)
-		grid[door_pos.y][door_pos.x] = TileType.DOOR
-	print("Door indices: ", str(door_indices))
-	print("Door positions: ", str(door_positions))
-	#print_grid(grid)
-	_update_display(grid)
+	# print("\nCarving main path...")
+	# print("==============================\n")
+	# var path_array : Array[Vector2i] = _carve_main_path(grid, maze_config.start_position, maze_config.exit_position, maze_config.minimum_solution_length, rng)
+	# if path_array.is_empty():
+	# 	print("Generation failed. Exiting.")
+	# 	_update_display(grid)
+	# 	grid_layout_display.text = "Layout generation failed.\n" + grid_layout_display.text
+	# 	return
+	# else:
+	# 	print("Path generated...\n")
+	
+	# for pos in path_array:
+	# 	grid[pos.y][pos.x] = TileType.FLOOR
+	# 	grid[maze_config.start_position.y][maze_config.start_position.x] = TileType.START
+	# 	grid[maze_config.exit_position.y][maze_config.exit_position.x] = TileType.EXIT
+	
+	# # print_grid(grid)
+	# _update_display(grid)
+	
+	
+	# print("\nDetermining door positions...")
+	# print("==============================\n")
+	# var door_indices : Array[int] = _calculate_door_positions(grid, path_array, maze_config.num_doors)
+	# var door_positions : Array[Vector2i] = []
+	# for idx in door_indices:
+	# 	var door_pos : Vector2i = path_array[idx]
+	# 	door_positions.append(door_pos)
+	# 	grid[door_pos.y][door_pos.x] = TileType.DOOR
+	# print("Door indices: ", str(door_indices))
+	# print("Door positions: ", str(door_positions))
+	# #print_grid(grid)
+	# _update_display(grid)
 
-	var maze_regions : Array[MazeRegion] = _build_regions(path_array, door_indices)
-	for region : MazeRegion in maze_regions:
-		_grow_region_branches(grid, region, rng, 2, 5)
-		for pos in region.branch_tiles:
-			grid[pos.y][pos.x] = TileType.FLOOR
+	# var maze_regions : Array[MazeRegion] = _build_regions(path_array, door_indices)
+	# for region : MazeRegion in maze_regions:
+	# 	_grow_region_branches(grid, region, rng, 2, 5)
+	# 	for pos in region.branch_tiles:
+	# 		grid[pos.y][pos.x] = TileType.FLOOR
 	
-	_update_display(grid)
+	# _update_display(grid)
 	
 
 
@@ -173,6 +191,7 @@ func _run() -> void:
 	#print("==============================\n")
 	#_add_extra_branches(grid, 2)
 	#print_grid(grid)
+	pass
 	
 
 
@@ -309,91 +328,91 @@ func _carve_main_path(grid: Array[Array], start: Vector2i, exit: Vector2i, min_p
 	return path
 
 
-func _calculate_door_positions(grid: Array[Array], path: Array[Vector2i], door_count: int) -> Array[int]:
-	var door_indices : Array[int] = []
-	if door_count <= 0 or path.size() < 3 or grid.is_empty():
-		return door_indices
+# func _calculate_door_positions(grid: Array[Array], path: Array[Vector2i], door_count: int) -> Array[int]:
+# 	var door_indices : Array[int] = []
+# 	if door_count <= 0 or path.size() < 3 or grid.is_empty():
+# 		return door_indices
 
-	for i in range(door_count):
-		var t : float = float(i + 1) / float(door_count + 1)
-		var target_idx : int = clampi(int(t * path.size()), 1, path.size() - 2)
-		var selected_idx : int = -1
+# 	for i in range(door_count):
+# 		var t : float = float(i + 1) / float(door_count + 1)
+# 		var target_idx : int = clampi(int(t * path.size()), 1, path.size() - 2)
+# 		var selected_idx : int = -1
 
-		for distance in range(path.size()):
-			var candidates : Array[int] = []
-			if distance == 0:
-				candidates.append(target_idx)
-			else:
-				candidates.append(target_idx - distance)
-				candidates.append(target_idx + distance)
+# 		for distance in range(path.size()):
+# 			var candidates : Array[int] = []
+# 			if distance == 0:
+# 				candidates.append(target_idx)
+# 			else:
+# 				candidates.append(target_idx - distance)
+# 				candidates.append(target_idx + distance)
 
-			for candidate_idx in candidates:
-				if candidate_idx <= 0 or candidate_idx >= path.size() - 1:
-					continue
-				if candidate_idx in door_indices:
-					continue
-				if not _has_two_wall_segments_around(grid, path[candidate_idx]):
-					continue
+# 			for candidate_idx in candidates:
+# 				if candidate_idx <= 0 or candidate_idx >= path.size() - 1:
+# 					continue
+# 				if candidate_idx in door_indices:
+# 					continue
+# 				if not _has_two_wall_segments_around(grid, path[candidate_idx]):
+# 					continue
 
-				selected_idx = candidate_idx
-				break
+# 				selected_idx = candidate_idx
+# 				break
 
-			if selected_idx >= 0:
-				break
+# 			if selected_idx >= 0:
+# 				break
 
-		if selected_idx >= 0:
-			door_indices.append(selected_idx)
+# 		if selected_idx >= 0:
+# 			door_indices.append(selected_idx)
 
-	door_indices.sort()
-	return door_indices
-
-
-func _has_two_wall_segments_around(grid: Array[Array], pos: Vector2i) -> bool:
-	if grid.is_empty() or grid[0].is_empty():
-		return false
-
-	var wall_neighbors : Array[bool] = []
-	for dir in SURROUNDING_DIRS:
-		wall_neighbors.append(_is_wall_at(grid, pos + dir))
-
-	var wall_segments : int = 0
-	for i in range(wall_neighbors.size()):
-		var previous_idx : int = (i - 1 + wall_neighbors.size()) % wall_neighbors.size()
-		if wall_neighbors[i] and not wall_neighbors[previous_idx]:
-			wall_segments += 1
-
-	if wall_segments == 0 and wall_neighbors.has(true):
-		wall_segments = 1
-
-	return wall_segments >= 2
+# 	door_indices.sort()
+# 	return door_indices
 
 
-func _is_wall_at(grid: Array[Array], pos: Vector2i) -> bool:
-	if pos.x < 0 or pos.y < 0:
-		return false
-	if pos.y >= grid.size() or pos.x >= grid[pos.y].size():
-		return false
-	return grid[pos.y][pos.x] == TileType.WALL
+# func _has_two_wall_segments_around(grid: Array[Array], pos: Vector2i) -> bool:
+# 	if grid.is_empty() or grid[0].is_empty():
+# 		return false
+
+# 	var wall_neighbors : Array[bool] = []
+# 	for dir in SURROUNDING_DIRS:
+# 		wall_neighbors.append(_is_wall_at(grid, pos + dir))
+
+# 	var wall_segments : int = 0
+# 	for i in range(wall_neighbors.size()):
+# 		var previous_idx : int = (i - 1 + wall_neighbors.size()) % wall_neighbors.size()
+# 		if wall_neighbors[i] and not wall_neighbors[previous_idx]:
+# 			wall_segments += 1
+
+# 	if wall_segments == 0 and wall_neighbors.has(true):
+# 		wall_segments = 1
+
+# 	return wall_segments >= 2
 
 
-func _build_regions(path: Array[Vector2i], door_indices: Array[int]) -> Array[MazeRegion]:
-	var regions : Array[MazeRegion] = []
-	var start_idx : int = 0
-	for i in range(door_indices.size()):
-		var region : MazeRegion = MazeRegion.new()
-		region.index = i
-		var end_idx : int = door_indices[i]
-		for p in range(start_idx, end_idx):
-			region.path_tiles.append(path[p])
-		region.ending_door = path[end_idx]
-		regions.append(region)
-		start_idx = end_idx
-	var final_region : MazeRegion = MazeRegion.new()
-	final_region.index = regions.size()
-	for p in range(start_idx, path.size()):
-		final_region.path_tiles.append(path[p])
-	regions.append(final_region)
-	return regions
+# func _is_wall_at(grid: Array[Array], pos: Vector2i) -> bool:
+# 	if pos.x < 0 or pos.y < 0:
+# 		return false
+# 	if pos.y >= grid.size() or pos.x >= grid[pos.y].size():
+# 		return false
+# 	return grid[pos.y][pos.x] == TileType.WALL
+
+
+# func _build_regions(path: Array[Vector2i], door_indices: Array[int]) -> Array[MazeRegion]:
+# 	var regions : Array[MazeRegion] = []
+# 	var start_idx : int = 0
+# 	for i in range(door_indices.size()):
+# 		var region : MazeRegion = MazeRegion.new()
+# 		region.index = i
+# 		var end_idx : int = door_indices[i]
+# 		for p in range(start_idx, end_idx):
+# 			region.path_tiles.append(path[p])
+# 		region.ending_door = path[end_idx]
+# 		regions.append(region)
+# 		start_idx = end_idx
+# 	var final_region : MazeRegion = MazeRegion.new()
+# 	final_region.index = regions.size()
+# 	for p in range(start_idx, path.size()):
+# 		final_region.path_tiles.append(path[p])
+# 	regions.append(final_region)
+# 	return regions
 
 
 func _grow_region_branches(grid: Array[Array], region: MazeRegion, rng: RandomNumberGenerator, branch_count: int, max_branch_length: int) -> void:

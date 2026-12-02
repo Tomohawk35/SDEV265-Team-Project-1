@@ -48,3 +48,10 @@ func _init(_difficulty: int = 1) -> void:
 	#const MIN_DIST_BETWEEN_START_AND_EXIT : int = 4
 #const MIN_PATH_LENGTH : int = 15
 #const MOVE_TOWARDS_EXIT_PROBABILITY : float = 0.55
+
+
+func print_details() -> void:
+	print("Difficulty: ", str(difficulty))
+	print("Grid: ")
+	print(maze_grid)
+	

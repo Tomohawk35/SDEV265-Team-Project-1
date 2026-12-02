@@ -208,3 +208,111 @@ static func carve_main_path(config: MazeConfig, min_path_length: int) -> void:
 			config.maze_grid[pos.y][pos.x] = TileType.FLOOR
 		config.maze_grid[config.start_position.y][config.start_position.x] = TileType.START
 		config.maze_grid[config.exit_position.y][config.exit_position.x] = TileType.EXIT
+
+
+
+# func _calculate_door_positions(grid: Array[Array], path: Array[Vector2i], door_count: int) -> Array[int]:
+static func determine_door_positions(config: MazeConfig) -> void:
+	var door_indices : Array[int] = []
+	var grid : Array[Array] = config.maze_grid
+	var path : Array[Vector2i] = config.main_path
+	var door_count : int = config.num_doors
+
+	if door_count <= 0 or path.size() < 3 or grid.is_empty():
+		return
+
+	for i in range(door_count):
+		var t : float = float(i + 1) / float(door_count + 1)
+		var target_idx : int = clampi(int(t * path.size()), 1, path.size() - 2)
+		var selected_idx : int = -1
+
+		for distance in range(path.size()):
+			var candidates : Array[int] = []
+			if distance == 0:
+				candidates.append(target_idx)
+			else:
+				candidates.append(target_idx - distance)
+				candidates.append(target_idx + distance)
+
+			for candidate_idx in candidates:
+				if candidate_idx <= 0 or candidate_idx >= path.size() - 1:
+					continue
+				if candidate_idx in door_indices:
+					continue
+				if not _has_two_wall_segments_around(grid, path[candidate_idx]):
+					continue
+
+				selected_idx = candidate_idx
+				break
+
+			if selected_idx >= 0:
+				break
+
+		if selected_idx >= 0:
+			door_indices.append(selected_idx)
+
+	door_indices.sort()
+	config.door_indices = door_indices
+	config.door_positions = []
+	for door_idx : int in door_indices:
+		var door_pos : Vector2i = path[door_idx]
+		config.door_positions.append(door_pos)
+		config.maze_grid[door_pos.y][door_pos.x] = TileType.DOOR
+
+
+
+static func _has_two_wall_segments_around(grid: Array[Array], pos: Vector2i) -> bool:
+	if grid.is_empty() or grid[0].is_empty():
+		return false
+
+	var wall_neighbors : Array[bool] = []
+	for dir in SURROUNDING_DIRS:
+		wall_neighbors.append(_is_wall_at(grid, pos + dir))
+
+	var wall_segments : int = 0
+	for i in range(wall_neighbors.size()):
+		var previous_idx : int = (i - 1 + wall_neighbors.size()) % wall_neighbors.size()
+		if wall_neighbors[i] and not wall_neighbors[previous_idx]:
+			wall_segments += 1
+
+	if wall_segments == 0 and wall_neighbors.has(true):
+		wall_segments = 1
+
+	return wall_segments >= 2
+
+
+static func _is_wall_at(grid: Array[Array], pos: Vector2i) -> bool:
+	if pos.x < 0 or pos.y < 0:
+		return false
+	if pos.y >= grid.size() or pos.x >= grid[pos.y].size():
+		return false
+	return grid[pos.y][pos.x] == TileType.WALL
+
+
+# func _build_regions(path: Array[Vector2i], door_indices: Array[int]) -> Array[MazeRegion]:
+static func build_regions(config: MazeConfig) -> void:
+	var regions : Array[MazeRegion] = []
+	var start_idx : int = 0
+	var path : Array[Vector2i] = config.main_path
+	var door_indices : Array[int] = config.door_indices
+	
+	if path.is_empty() or door_indices.is_empty():
+		return
+	
+	for i in range(door_indices.size()):
+		var region : MazeRegion = MazeRegion.new()
+		region.index = i
+		var end_idx : int = door_indices[i]
+		for p in range(start_idx, end_idx):
+			region.path_tiles.append(path[p])
+		region.ending_door = path[end_idx]
+		regions.append(region)
+		start_idx = end_idx
+
+	var final_region : MazeRegion = MazeRegion.new()
+	final_region.index = regions.size()
+	for p in range(start_idx, path.size()):
+		final_region.path_tiles.append(path[p])
+	regions.append(final_region)
+	
+	config.regions = regions
