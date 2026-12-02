@@ -5,6 +5,7 @@ extends Control
 @onready var submit_button = $Panel/SubmitButton
 
 var correct_answer = 0
+var enemy_ref
 
 # Change this later when you hook it into level selection
 var is_endless = false
@@ -63,7 +64,7 @@ func generate_problem(level):
 
 		4:
 			# Three-number subtraction (1-10, no negatives)
-			num1 = randi() % 10 + 10
+			num1 = randi() % 10 + 1
 			num2 = randi() % 10 + 1
 			num3 = randi() % (num1 - num2) + 1
 
@@ -285,15 +286,20 @@ func generate_endless_problem(level: int) -> void:
 	adjust_question_font()
 
 func _on_submit():
+	if answer_input.text.strip_edges() == "":
+		return
+
 	var player_answer = int(answer_input.text)
 
 	if player_answer == correct_answer:
-	print("Correct!")
+		print("Correct!")
 
-	var player = get_tree().get_first_node_in_group("player")
+		var player = get_tree().get_first_node_in_group("player")
 
-	if player:
-		player.add_score(correct_answer)
+		if player:
+			player.add_score(correct_answer)
+
+		enemy_ref.queue_free()
 
 	else:
 		print("Incorrect!")
