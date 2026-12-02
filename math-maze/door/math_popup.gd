@@ -142,6 +142,144 @@ func generate_problem(level):
 
 	adjust_question_font()
 
+func generate_endless_problem(level: int) -> void:
+	var num_cap: int = 10 + (2 * level)
+
+	var num1: int
+	var num2: int
+	var num3: int
+	var num4: int
+	var num5: int
+
+	var formula_idx: int = randi_range(1, min(level, 10))
+
+	match formula_idx:
+		1:
+			# Two Number Addition
+			num1 = randi_range(1, num_cap)
+			num2 = randi_range(1, num_cap)
+
+			correct_answer = num1 + num2
+			question_label.text = "What is %d + %d?" % [num1, num2]
+
+		2:
+			# Two Number Subtraction (No Negatives)
+			num1 = randi_range(1, num_cap)
+			num2 = randi_range(1, num1)
+
+			correct_answer = num1 - num2
+			question_label.text = "What is %d - %d?" % [num1, num2]
+
+		3:
+			# Three Number Addition OR Subtraction
+			if randf() < 0.5:
+				num1 = randi_range(1, num_cap)
+				num2 = randi_range(1, num_cap)
+				num3 = randi_range(1, num_cap)
+
+				correct_answer = num1 + num2 + num3
+				question_label.text = "What is %d + %d + %d?" % [num1, num2, num3]
+
+			else:
+				num1 = randi_range(2, num_cap)
+				num2 = randi_range(1, num1)
+				num3 = randi_range(1, num1 - num2)
+
+				correct_answer = num1 - num2 - num3
+				question_label.text = "What is %d - %d - %d?" % [num1, num2, num3]
+
+		4:
+			# Three Number Addition and Subtraction
+			while true:
+				num1 = randi_range(1, num_cap)
+				num2 = randi_range(1, num_cap)
+				num3 = randi_range(1, num_cap)
+
+				if randf() < 0.5:
+					correct_answer = num1 + num2 - num3
+					question_label.text = "What is %d + %d - %d?" % [num1, num2, num3]
+				else:
+					correct_answer = num1 - num2 + num3
+					question_label.text = "What is %d - %d + %d?" % [num1, num2, num3]
+
+				if correct_answer >= 0:
+					break
+
+		5:
+			# Two Number Multiplication
+			num1 = randi_range(1, num_cap)
+			num2 = randi_range(1, num_cap)
+
+			correct_answer = num1 * num2
+			question_label.text = "What is %d × %d?" % [num1, num2]
+
+		6:
+			# Two Number Division (Whole Numbers)
+			num2 = randi_range(1, num_cap)
+
+			correct_answer = randi_range(1, num_cap)
+
+			num1 = num2 * correct_answer
+
+			question_label.text = "What is %d ÷ %d?" % [num1, num2]
+
+		7:
+			# Standard PEMDAS
+			num1 = randi_range(1, num_cap)
+			num2 = randi_range(1, num_cap)
+			num3 = randi_range(1, num_cap)
+
+			if randf() < 0.5:
+				correct_answer = num1 + (num2 * num3)
+				question_label.text = "What is %d + %d × %d?" % [num1, num2, num3]
+			else:
+				correct_answer = (num1 * num2) + num3
+				question_label.text = "What is %d × %d + %d?" % [num1, num2, num3]
+
+		8:
+			# Moderate PEMDAS
+			num1 = randi_range(1, num_cap)
+			num2 = randi_range(1, num_cap)
+			num3 = randi_range(1, num_cap)
+			num4 = randi_range(1, num_cap)
+
+			correct_answer = num1 + (num2 * num3) - num4
+
+			if correct_answer < 0:
+				correct_answer = (num2 * num3) + num1 + num4
+				question_label.text = "What is %d × %d + %d + %d?" % [num2, num3, num1, num4]
+			else:
+				question_label.text = "What is %d + %d × %d - %d?" % [num1, num2, num3, num4]
+
+		9:
+			# Advanced PEMDAS
+			num1 = randi_range(1, num_cap)
+			num2 = randi_range(1, num_cap)
+			num3 = randi_range(1, num_cap)
+			num4 = randi_range(1, num_cap)
+
+			correct_answer = (num1 * num2) + (num3 * num4)
+
+			question_label.text = "What is %d × %d + %d × %d?" % [num1, num2, num3, num4]
+
+		10:
+			# Expert PEMDAS
+			num1 = randi_range(1, num_cap)
+			num2 = randi_range(1, num_cap)
+			num3 = randi_range(1, num_cap)
+			num4 = randi_range(1, num_cap)
+			num5 = randi_range(1, num_cap)
+
+			correct_answer = (num1 * num2) + num3 - (num4 * num5)
+
+			if correct_answer < 0:
+				correct_answer = (num1 * num2) + (num4 * num5) + num3
+				question_label.text = "What is %d × %d + %d × %d + %d?" % [num1, num2, num4, num5, num3]
+			else:
+				question_label.text = "What is %d × %d + %d - %d × %d?" % [num1, num2, num3, num4, num5]
+
+	adjust_question_font()
+
 func _on_submit():
 	var player_answer = int(answer_input.text)
 
