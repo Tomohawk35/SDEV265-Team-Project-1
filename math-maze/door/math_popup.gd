@@ -285,13 +285,16 @@ func _on_submit():
 
 	if player_answer == correct_answer:
 		print("Correct!")
-		
+
 		# Later: defeat enemy
 
 	else:
 		print("Incorrect!")
-		
-		# Later: remove life and start invulnerability timer
+
+		var player = get_tree().get_first_node_in_group("player")
+
+		if player:
+			player.lose_heart()
 
 	get_tree().paused = false
 	queue_free()
