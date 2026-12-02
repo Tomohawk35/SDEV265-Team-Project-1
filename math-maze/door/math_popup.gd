@@ -284,9 +284,12 @@ func _on_submit():
 	var player_answer = int(answer_input.text)
 
 	if player_answer == correct_answer:
-		print("Correct!")
+	print("Correct!")
 
-		# Later: defeat enemy
+	var player = get_tree().get_first_node_in_group("player")
+
+	if player:
+		player.add_score(correct_answer)
 
 	else:
 		print("Incorrect!")
