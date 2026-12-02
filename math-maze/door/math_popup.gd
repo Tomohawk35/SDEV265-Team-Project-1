@@ -64,7 +64,7 @@ func generate_problem(level):
 
 		4:
 			# Three-number subtraction (1-10, no negatives)
-			num1 = randi() % 10 + 1
+			num1 = randi() % 10 + 10
 			num2 = randi() % 10 + 1
 			num3 = randi() % (num1 - num2) + 1
 
@@ -188,7 +188,7 @@ func generate_endless_problem(level: int) -> void:
 			else:
 				num1 = randi_range(2, num_cap)
 				num2 = randi_range(1, num1)
-				num3 = randi_range(1, num1 - num2)
+				num3 = randi_range(1, num1 - num2 + 1)
 
 				correct_answer = num1 - num2 - num3
 				question_label.text = "What is %d - %d - %d?" % [num1, num2, num3]
