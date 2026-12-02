@@ -7,7 +7,8 @@ extends Control
 var correct_answer = 0
 
 # Change this later when you hook it into level selection
-var difficulty = 1
+var is_endless = false
+var difficulty_level = 1
 
 func adjust_question_font():
 	var length = question_label.text.length()
@@ -22,7 +23,10 @@ func adjust_question_font():
 func _ready() -> void:
 	answer_input.call_deferred("grab_focus")
 
-	generate_problem(difficulty)
+	if is_endless:
+		generate_endless_problem(difficulty_level)
+	else:
+		generate_problem(difficulty_level)
 
 	submit_button.pressed.connect(_on_submit)
 
