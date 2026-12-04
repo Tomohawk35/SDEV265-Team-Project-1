@@ -1,15 +1,19 @@
 extends Control
+class_name MathPopup
+
+signal question_answered(is_correct: bool)
+
+var correct_answer : int = 0
+var enemy_ref
+
+# Change this later when you hook it into level selection
+var is_endless : bool = false
+var difficulty_level : int = 1
 
 @onready var question_label = $Panel/QuestionLabel
 @onready var answer_input = $Panel/AnswerInput
 @onready var submit_button = $Panel/SubmitButton
 
-var correct_answer = 0
-var enemy_ref
-
-# Change this later when you hook it into level selection
-var is_endless = false
-var difficulty_level = 1
 
 func adjust_question_font():
 	var length = question_label.text.length()
@@ -31,7 +35,7 @@ func _ready() -> void:
 
 	submit_button.pressed.connect(_on_submit)
 
-func generate_problem(level):
+func generate_problem(level) -> void:
 	var num1
 	var num2
 	var num3
@@ -151,6 +155,7 @@ func generate_problem(level):
 			question_label.text = "What is " + str(a) + " + " + str(b) + " × " + str(c) + "?"
 
 	adjust_question_font()
+
 
 func generate_endless_problem(level: int) -> void:
 	var num_cap: int = 10 + (2 * level)
@@ -298,7 +303,7 @@ func _on_submit():
 	if answer_input.text.strip_edges() == "":
 		return
 
-	var player_answer = int(answer_input.text)
+	var player_answer : int = int(answer_input.text)
 
 	if player_answer == correct_answer:
 		print("Correct!")
@@ -309,6 +314,8 @@ func _on_submit():
 			player.add_score(correct_answer)
 
 		enemy_ref.queue_free()
+		
+		question_answered.emit(true)
 
 	else:
 		print("Incorrect!")
@@ -317,6 +324,9 @@ func _on_submit():
 
 		if player:
 			player.lose_heart()
+		
+		question_answered.emit(false)
+		
 
 	get_tree().paused = false
 	queue_free()
