@@ -24,7 +24,7 @@ func add_score(answer: int):
 
 func lose_heart():
 	hearts -= 1
- 	
+	
 	correct_streak = 0
 	
 	print("Hearts Remaining:", hearts)
