@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cf7kicc6qrmgb"]
 
 [ext_resource type="StyleBox" uid="uid://1xkdpjqi4r7p" path="res://Entities/UI/hud_panel_style.tres" id="1_mw8rk"]
+[ext_resource type="Script" uid="uid://dh0erdfvcskfr" path="res://Entities/UI/score_overlay.gd" id="2_odxjy"]
 [ext_resource type="FontFile" uid="uid://chnfaw0nox8vf" path="res://assets/Fonts/VT323-Regular.ttf" id="3_fus60"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3v8gj"]
@@ -24,6 +25,7 @@ offset_right = -16.0
 offset_bottom = 104.0
 grow_horizontal = 0
 theme_override_styles/panel = ExtResource("1_mw8rk")
+script = ExtResource("2_odxjy")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=89058715]
 layout_mode = 2
