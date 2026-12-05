@@ -1,55 +1,67 @@
 [gd_scene format=3 uid="uid://cns00w3mjvpj"]
 
-[ext_resource type="Texture2D" uid="uid://d3i4s51b2jyxw" path="res://assets/IMG_0077.png" id="1_21rcw"]
-[ext_resource type="Texture2D" uid="uid://bhbp8gjumkc77" path="res://assets/IMG_0078.png" id="2_8arb0"]
-[ext_resource type="Texture2D" uid="uid://bpp6b1mt8rnfj" path="res://assets/IMG_0079.png" id="3_qr473"]
+[ext_resource type="PackedScene" uid="uid://7chcgsna0c8l" path="res://Entities/UI/LivesOverlay.tscn" id="1_21rcw"]
+[ext_resource type="Script" uid="uid://drfa6u7a77wep" path="res://Entities/UI/in_game_ui.gd" id="1_qr473"]
+[ext_resource type="PackedScene" uid="uid://cf7kicc6qrmgb" path="res://Entities/UI/ScoreOverlay.tscn" id="2_8arb0"]
+[ext_resource type="PackedScene" uid="uid://ck14sfy1cvlos" path="res://Entities/UI/KeyOverlay.tscn" id="2_qr473"]
+[ext_resource type="PackedScene" uid="uid://ciojls3dx6a4u" path="res://Entities/UI/PauseMenu.tscn" id="3_qr473"]
 
-[node name="inGameUI" type="Control" unique_id=1189796819]
+[node name="InGameUI" type="CanvasLayer" unique_id=1093046005]
+script = ExtResource("1_qr473")
+
+[node name="HUD" type="Control" parent="." unique_id=12311424]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="KeyHUD" type="CanvasLayer" parent="." unique_id=950046044]
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=939210250]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
-[node name="PanelContainer" type="PanelContainer" parent="KeyHUD" unique_id=1229225706]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer" unique_id=544175091]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="KeyHUD/PanelContainer" unique_id=1106448827]
+[node name="LeftHUD" type="VBoxContainer" parent="HUD/MarginContainer/HBoxContainer" unique_id=1589741343]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="LivesOverlay" parent="HUD/MarginContainer/HBoxContainer/LeftHUD" unique_id=1197758710 instance=ExtResource("1_21rcw")]
 layout_mode = 2
 
-[node name="HBoxContainer - RedRow" type="HBoxContainer" parent="KeyHUD/PanelContainer/VBoxContainer" unique_id=724499256]
+[node name="CentralSpacer" type="Control" parent="HUD/MarginContainer/HBoxContainer" unique_id=909318462]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="RightHUD" type="VBoxContainer" parent="HUD/MarginContainer/HBoxContainer" unique_id=2092484475]
+custom_minimum_size = Vector2(144, 0)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="KeyOverlay" parent="HUD/MarginContainer/HBoxContainer/RightHUD" unique_id=1489681797 instance=ExtResource("2_qr473")]
 layout_mode = 2
 
-[node name="TextureRect - RedKey" type="TextureRect" parent="KeyHUD/PanelContainer/VBoxContainer/HBoxContainer - RedRow" unique_id=1861747064]
-layout_mode = 2
-texture = ExtResource("1_21rcw")
-
-[node name="Label - RedCount" type="Label" parent="KeyHUD/PanelContainer/VBoxContainer/HBoxContainer - RedRow" unique_id=294351929]
-layout_mode = 2
-text = "0"
-
-[node name="HBoxContainer - GreenRow" type="HBoxContainer" parent="KeyHUD/PanelContainer/VBoxContainer" unique_id=838142298]
+[node name="ScoreOverlay" parent="HUD/MarginContainer/HBoxContainer/RightHUD" unique_id=261014299 instance=ExtResource("2_8arb0")]
 layout_mode = 2
 
-[node name="TextureRect - GreenKey" type="TextureRect" parent="KeyHUD/PanelContainer/VBoxContainer/HBoxContainer - GreenRow" unique_id=1221277212]
-layout_mode = 2
-texture = ExtResource("2_8arb0")
-
-[node name="Label - GreenCount" type="Label" parent="KeyHUD/PanelContainer/VBoxContainer/HBoxContainer - GreenRow" unique_id=2141313653]
-layout_mode = 2
-text = "0"
-
-[node name="HBoxContainer - BlueRow" type="HBoxContainer" parent="KeyHUD/PanelContainer/VBoxContainer" unique_id=1777111930]
-layout_mode = 2
-
-[node name="TextureRect - BlueKey" type="TextureRect" parent="KeyHUD/PanelContainer/VBoxContainer/HBoxContainer - BlueRow" unique_id=1982553846]
-layout_mode = 2
-texture = ExtResource("3_qr473")
-
-[node name="Label - BlueCount" type="Label" parent="KeyHUD/PanelContainer/VBoxContainer/HBoxContainer - BlueRow" unique_id=1773507491]
-layout_mode = 2
-text = "0"
+[node name="PauseMenu" parent="HUD" unique_id=1466048603 instance=ExtResource("3_qr473")]
+visible = false

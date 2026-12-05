@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://7chcgsna0c8l"]
+
+[ext_resource type="StyleBox" uid="uid://1xkdpjqi4r7p" path="res://Entities/UI/hud_panel_style.tres" id="1_ykk74"]
+[ext_resource type="Script" uid="uid://bgddgu6mm8vdf" path="res://Entities/UI/lives_overlay.gd" id="2_c5tkl"]
+[ext_resource type="Texture2D" uid="uid://b075ph4mtreg0" path="res://assets/full_heart.png" id="3_fpycr"]
+[ext_resource type="Texture2D" uid="uid://bdht4i5bcvk8e" path="res://assets/empty_heart.png" id="4_c5tkl"]
+
+[node name="LivesOverlay" type="PanelContainer" unique_id=1197758710]
+texture_filter = 1
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("1_ykk74")
+script = ExtResource("2_c5tkl")
+full_heart = ExtResource("3_fpycr")
+empty_heart = ExtResource("4_c5tkl")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1387169901]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2003132297]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Heart1" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=8533330]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_fpycr")
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1562788380]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_fpycr")
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1078308376]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_fpycr")
+stretch_mode = 5
