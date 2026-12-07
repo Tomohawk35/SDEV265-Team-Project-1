@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://sr8dydw7kpyy"]
+
+[ext_resource type="Script" uid="uid://dk5mr42u682iy" path="res://level_scene/level_scene.gd" id="1_cueum"]
+[ext_resource type="TileSet" uid="uid://2du863u53bp7" path="res://data/tile_set.tres" id="2_0j14v"]
+[ext_resource type="PackedScene" uid="uid://7chcgsna0c8l" path="res://entities/ui/lives_overlay.tscn" id="4_0j14v"]
+[ext_resource type="PackedScene" uid="uid://ck14sfy1cvlos" path="res://entities/ui/key_overlay.tscn" id="5_7eacs"]
+[ext_resource type="PackedScene" uid="uid://dan15bjrk3vk2" path="res://door/math_popup.tscn" id="5_qno45"]
+[ext_resource type="Theme" uid="uid://d3r512v2opsno" path="res://data/game_ui_theme.tres" id="6_7eacs"]
+[ext_resource type="PackedScene" uid="uid://cf7kicc6qrmgb" path="res://entities/ui/score_overlay.tscn" id="6_ftmae"]
+[ext_resource type="PackedScene" uid="uid://ciojls3dx6a4u" path="res://entities/ui/pause_menu.tscn" id="6_o4p60"]
+
+[node name="LevelScene" type="Node2D" unique_id=1490699729 node_paths=PackedStringArray("tile_map_layer", "object_layer", "camera_2d")]
+y_sort_enabled = true
+script = ExtResource("1_cueum")
+tile_map_layer = NodePath("TileMapLayer")
+object_layer = NodePath("ObjectLayer")
+camera_2d = NodePath("Camera2D")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1973825354]
+tile_set = ExtResource("2_0j14v")
+
+[node name="ObjectLayer" type="TileMapLayer" parent="." unique_id=1066848264]
+y_sort_enabled = true
+tile_set = ExtResource("2_0j14v")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1556322092]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1717274701]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1000292276]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/MarginContainer" unique_id=1213013756]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("6_7eacs")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/PanelContainer2" unique_id=446170568]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/MarginContainer/PanelContainer2/MarginContainer" unique_id=439147460]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+theme_override_font_sizes/font_size = 10
+text = "00:00"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=201142785]
+layout_mode = 2
+
+[node name="LivesOverlay" parent="CanvasLayer/MarginContainer/VBoxContainer2" unique_id=1197758710 instance=ExtResource("4_0j14v")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="KeyOverlay" parent="CanvasLayer/MarginContainer/VBoxContainer2" unique_id=1489681797 instance=ExtResource("5_7eacs")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1823105829]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/separation = 4
+
+[node name="ScoreOverlay" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=261014299 instance=ExtResource("6_ftmae")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1513570405]
+layout_mode = 2
+theme = ExtResource("6_7eacs")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/PanelContainer" unique_id=947682076]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="LevelLabel" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=3773321]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+theme_override_font_sizes/font_size = 10
+text = "LEVEL 10"
+horizontal_alignment = 1
+
+[node name="MathPopup" parent="CanvasLayer" unique_id=1756273575 instance=ExtResource("5_qno45")]
+
+[node name="PauseMenu" parent="." unique_id=1466048603 instance=ExtResource("6_o4p60")]
+visible = false

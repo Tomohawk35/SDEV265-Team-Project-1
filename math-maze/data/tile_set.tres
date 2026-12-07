@@ -1,0 +1,28 @@
+[gd_resource type="TileSet" format=3 uid="uid://2du863u53bp7"]
+
+[ext_resource type="PackedScene" uid="uid://dk8c2plh38kmw" path="res://entities/player/player.tscn" id="1_4kq11"]
+[ext_resource type="PackedScene" uid="uid://cm1l7ybwoecjt" path="res://entities/enemy/enemy.tscn" id="2_8m1po"]
+[ext_resource type="Texture2D" uid="uid://1g3yhjvbdymi" path="res://assets/art/math_maze_tileset.png" id="2_ym04m"]
+[ext_resource type="Texture2D" uid="uid://dw5bgi6xy7081" path="res://assets/art/keysprite.png" id="7_x1b4f"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_4kq11"]
+scenes/1/scene = ExtResource("1_4kq11")
+scenes/2/scene = ExtResource("2_8m1po")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nh8gf"]
+texture = ExtResource("7_x1b4f")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5p03o"]
+texture = ExtResource("2_ym04m")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[resource]
+sources/7 = SubResource("TileSetAtlasSource_nh8gf")
+sources/8 = SubResource("TileSetAtlasSource_5p03o")
+sources/0 = SubResource("TileSetScenesCollectionSource_4kq11")

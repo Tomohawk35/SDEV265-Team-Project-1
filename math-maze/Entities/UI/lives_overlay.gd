@@ -12,7 +12,8 @@ extends PanelContainer
 
 # update_lives holds the empty and full real time - to show empty, change (3) to (2) during test phase.
 func _ready() -> void:
-	update_lives(3)
+	GameManager.run_data.life_lost.connect(_on_life_lost)
+	update_lives(GameManager.run_data.lives)
 
 # incase hearts are unable to be located
 func update_lives(current_lives: int) -> void:
@@ -25,3 +26,7 @@ func update_lives(current_lives: int) -> void:
 			hearts[i].texture = full_heart
 		else:
 			hearts[i].texture = empty_heart
+
+
+func _on_life_lost(lives: int) -> void:
+	update_lives(lives)

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cm1l7ybwoecjt"]
+
+[ext_resource type="Texture2D" uid="uid://dosg1m116lofw" path="res://assets/art/IMG_0147.png" id="1_im2q6"]
+[ext_resource type="Texture2D" uid="uid://b672yupp25avv" path="res://assets/art/IMG_0148.png" id="2_3fvr7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rtt68"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rtt68"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_im2q6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3fvr7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Enemy" type="StaticBody2D" unique_id=1407878677]
+y_sort_enabled = true
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1504458317]
+shape = SubResource("CircleShape2D_rtt68")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=923526679]
+texture_filter = 1
+position = Vector2(0, -10)
+sprite_frames = SubResource("SpriteFrames_rtt68")
+autoplay = "default"
+frame_progress = 0.25013173

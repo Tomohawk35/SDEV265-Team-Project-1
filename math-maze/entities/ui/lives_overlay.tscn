@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://7chcgsna0c8l"]
+
+[ext_resource type="StyleBox" uid="uid://1xkdpjqi4r7p" path="res://entities/ui/hud_panel_style.tres" id="1_v68ca"]
+[ext_resource type="Script" uid="uid://bgddgu6mm8vdf" path="res://entities/ui/lives_overlay.gd" id="2_15mwv"]
+[ext_resource type="Texture2D" uid="uid://b075ph4mtreg0" path="res://assets/art/full_heart.png" id="3_7dwpa"]
+[ext_resource type="Texture2D" uid="uid://bdht4i5bcvk8e" path="res://assets/art/empty_heart.png" id="4_773au"]
+
+[node name="LivesOverlay" type="PanelContainer" unique_id=1197758710]
+texture_filter = 1
+offset_right = 64.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("1_v68ca")
+script = ExtResource("2_15mwv")
+full_heart = ExtResource("3_7dwpa")
+empty_heart = ExtResource("4_773au")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1387169901]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2003132297]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Heart1" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=8533330]
+texture_filter = 1
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_7dwpa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1562788380]
+texture_filter = 1
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_7dwpa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1078308376]
+texture_filter = 1
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_7dwpa")
+expand_mode = 1
+stretch_mode = 5

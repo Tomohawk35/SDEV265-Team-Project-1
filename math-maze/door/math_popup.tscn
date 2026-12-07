@@ -1,21 +1,22 @@
 [gd_scene format=3 uid="uid://dan15bjrk3vk2"]
 
 [ext_resource type="Script" uid="uid://6jja8xvb83eb" path="res://door/math_popup.gd" id="1_5qtx2"]
+[ext_resource type="Theme" uid="uid://d3r512v2opsno" path="res://data/game_ui_theme.tres" id="2_c5ayr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w2vg3"]
-bg_color = Color(0.14117648, 0.078431375, 0.19607843, 1)
+bg_color = Color(0.34901962, 0.20784314, 0.30980393, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
-border_color = Color(1, 0.8352941, 0.2901961, 1)
+border_color = Color(0.6784314, 0.41960785, 0.57254905, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="MathPopup" type="Control" unique_id=1756273575]
-process_mode = 2
+[node name="MathPopup" type="Control" unique_id=1756273575 node_paths=PackedStringArray("question_label", "answer_input", "submit_button")]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,50 +24,64 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5qtx2")
+question_label = NodePath("Panel/MarginContainer/VBoxContainer/QuestionLabel")
+answer_input = NodePath("Panel/MarginContainer/VBoxContainer/HBoxContainer/AnswerInput")
+submit_button = NodePath("Panel/MarginContainer/VBoxContainer/HBoxContainer/SubmitButton")
 
-[node name="Panel" type="Panel" parent="." unique_id=1671568520]
+[node name="Panel" type="PanelContainer" parent="." unique_id=313694280]
 self_modulate = Color(0.9372549, 0.9411765, 0.95686275, 1)
-custom_minimum_size = Vector2(400, 200)
-layout_mode = 0
-offset_left = 300.0
-offset_top = 200.0
-offset_right = 700.0
-offset_bottom = 400.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.5
+offset_top = -74.0
+offset_right = 172.5
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_w2vg3")
 
-[node name="QuestionLabel" type="Label" parent="Panel" unique_id=2092446970]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -180.0
-offset_top = 20.0
-offset_right = 180.0
-offset_bottom = 95.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.9098039, 0.78431374, 0.2901961, 1)
-theme_override_font_sizes/font_size = 48
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=640586106]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 
-[node name="AnswerInput" type="LineEdit" parent="Panel" unique_id=257540069]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -83.0
-offset_right = 250.0
-offset_bottom = -30.0
-grow_vertical = 0
-theme_override_colors/font_color = Color(0.9098039, 0.78431374, 0.2901961, 1)
-theme_override_font_sizes/font_size = 32
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1711653246]
+layout_mode = 2
+alignment = 1
 
-[node name="SubmitButton" type="Button" parent="Panel" unique_id=1517376961]
-layout_mode = 0
-offset_left = 270.0
-offset_top = 117.0
-offset_right = 377.0
-offset_bottom = 170.0
-theme_override_colors/font_color = Color(0.9098039, 0.78431374, 0.2901961, 1)
-theme_override_font_sizes/font_size = 32
-text = "Attack"
+[node name="QuestionLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=2092446970]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_c5ayr")
+theme_override_colors/font_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+theme_override_font_sizes/font_size = 28
+text = "Question text."
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=733983483]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="AnswerInput" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=257540069]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+placeholder_text = "Enter answer"
+
+[node name="SubmitButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1517376961]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme = ExtResource("2_c5ayr")
+theme_type_variation = &"main_menu_button"
+theme_override_font_sizes/font_size = 16
+text = "ATTACK"

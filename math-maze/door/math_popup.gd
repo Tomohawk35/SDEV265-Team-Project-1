@@ -10,20 +10,21 @@ var enemy_ref
 var is_endless : bool = false
 var difficulty_level : int = 1
 
-@onready var question_label = $Panel/QuestionLabel
-@onready var answer_input = $Panel/AnswerInput
-@onready var submit_button = $Panel/SubmitButton
+
+@export var question_label: Label
+@export var answer_input: LineEdit
+@export var submit_button: Button
 
 
-func adjust_question_font():
-	var length = question_label.text.length()
-
-	if length < 15:
-		question_label.add_theme_font_size_override("font_size", 36)
-	elif length < 25:
-		question_label.add_theme_font_size_override("font_size", 28)
-	else:
-		question_label.add_theme_font_size_override("font_size", 22)
+#func adjust_question_font():
+	#var length = question_label.text.length()
+#
+	#if length < 15:
+		#question_label.add_theme_font_size_override("font_size", 36)
+	#elif length < 25:
+		#question_label.add_theme_font_size_override("font_size", 28)
+	#else:
+		#question_label.add_theme_font_size_override("font_size", 22)
 
 func _ready() -> void:
 	answer_input.call_deferred("grab_focus")
@@ -35,7 +36,15 @@ func _ready() -> void:
 
 	submit_button.pressed.connect(_on_submit)
 
-func generate_problem(level) -> void:
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("enter"):
+		_on_submit()
+
+
+func generate_problem(level: int) -> void:
+	show()
+	answer_input.text = ""
 	var num1
 	var num2
 	var num3
@@ -154,7 +163,9 @@ func generate_problem(level) -> void:
 			correct_answer = a + (b * c)
 			question_label.text = "What is " + str(a) + " + " + str(b) + " × " + str(c) + "?"
 
-	adjust_question_font()
+	answer_input.grab_focus.call_deferred()
+	
+	#adjust_question_font()
 
 
 func generate_endless_problem(level: int) -> void:
@@ -297,36 +308,15 @@ func generate_endless_problem(level: int) -> void:
 			else:
 				question_label.text = "What is %d × %d + %d - %d × %d?" % [num1, num2, num3, num4, num5]
 
-	adjust_question_font()
+	#adjust_question_font()
+
 
 func _on_submit():
 	if answer_input.text.strip_edges() == "":
 		return
-
 	var player_answer : int = int(answer_input.text)
-
 	if player_answer == correct_answer:
-		print("Correct!")
-
-		var player = get_tree().get_first_node_in_group("player")
-
-		if player:
-			player.add_score(correct_answer)
-
-		enemy_ref.queue_free()
-		
 		question_answered.emit(true)
-
 	else:
-		print("Incorrect!")
-
-		var player = get_tree().get_first_node_in_group("player")
-
-		if player:
-			player.lose_heart()
-		
 		question_answered.emit(false)
-		
-
-	get_tree().paused = false
-	queue_free()
+	hide()

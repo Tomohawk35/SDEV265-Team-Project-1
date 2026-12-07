@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ck14sfy1cvlos"]
+
+[ext_resource type="Theme" uid="uid://d3r512v2opsno" path="res://data/game_ui_theme.tres" id="1_l3t00"]
+[ext_resource type="Script" uid="uid://b5r1qt8nir02w" path="res://entities/ui/key_overlay.gd" id="2_ymi8m"]
+[ext_resource type="Texture2D" uid="uid://bhbp8gjumkc77" path="res://assets/art/IMG_0078.png" id="3_bowl0"]
+[ext_resource type="FontFile" uid="uid://chnfaw0nox8vf" path="res://assets/fonts/VT323-Regular.ttf" id="4_jcqnm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxirw"]
+atlas = ExtResource("3_bowl0")
+region = Rect2(0, 4, 20, 22)
+
+[node name="KeyOverlay" type="PanelContainer" unique_id=1489681797]
+offset_right = 50.0
+offset_bottom = 27.0
+theme = ExtResource("1_l3t00")
+script = ExtResource("2_ymi8m")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=89058715]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="GreenKeyContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1392735376]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="GreenKeyIcon" type="TextureRect" parent="MarginContainer/GreenKeyContainer" unique_id=700189601]
+texture_filter = 1
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+texture = SubResource("AtlasTexture_rxirw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GreenKeyCount" type="Label" parent="MarginContainer/GreenKeyContainer" unique_id=1919356652]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+theme_override_fonts/font = ExtResource("4_jcqnm")
+theme_override_font_sizes/font_size = 16
+text = "x 0"
+horizontal_alignment = 2
+vertical_alignment = 1

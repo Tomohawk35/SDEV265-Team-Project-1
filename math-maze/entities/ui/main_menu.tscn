@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://yhednt3gdohl"]
+
+[ext_resource type="Script" uid="uid://ca31g68plf16n" path="res://entities/ui/main_menu.gd" id="1_rmnqg"]
+[ext_resource type="Texture2D" uid="uid://x6ebd7qn3t42" path="res://assets/art/math_maze_background_2.0.png" id="2_5gu82"]
+[ext_resource type="Texture2D" uid="uid://bc0k5xvjrbfm3" path="res://assets/art/pixel_pi.png" id="3_psvqh"]
+[ext_resource type="FontFile" uid="uid://chnfaw0nox8vf" path="res://assets/fonts/VT323-Regular.ttf" id="4_delpj"]
+[ext_resource type="Theme" uid="uid://d3r512v2opsno" path="res://data/game_ui_theme.tres" id="5_ljp1k"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_18rt8"]
+line_spacing = 6.0
+font = ExtResource("4_delpj")
+font_size = 32
+font_color = Color(0.9529412, 0.6431373, 0.7882353, 1)
+shadow_color = Color(0.0627451, 0.043137256, 0.07450981, 1)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_im0yt"]
+font = ExtResource("4_delpj")
+font_size = 12
+font_color = Color(0.6784314, 0.41960785, 0.57254905, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_18rt8"]
+color = Color(0.6784314, 0.41960785, 0.57254905, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_ld3df"]
+font_size = 8
+font_color = Color(0.7921569, 0.5686275, 0.69803923, 1)
+
+[node name="MainMenu" type="Control" unique_id=443255940]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rmnqg")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1751171600]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.12941177, 0.078431375, 0.13333334, 1)
+
+[node name="MazePatternBackground" type="TextureRect" parent="." unique_id=1659343946]
+self_modulate = Color(0.6328471, 0.6328471, 0.6328471, 0.7764706)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_5gu82")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1677983444]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer" unique_id=779690305]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer" unique_id=1371286462]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Logo" type="TextureRect" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1106247977]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_psvqh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1363199118]
+layout_mode = 2
+text = "MATH MAZE"
+label_settings = SubResource("LabelSettings_18rt8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tagline" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=2060044217]
+layout_mode = 2
+text = "SOLVE. UNLOCK. ESCAPE."
+label_settings = SubResource("LabelSettings_im0yt")
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=73265268]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_18rt8")
+
+[node name="ButtonContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1963254532]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=339174900]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_ljp1k")
+theme_type_variation = &"main_menu_button"
+text = "NEW GAME"
+
+[node name="HighScoreButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=242717470]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_ljp1k")
+theme_type_variation = &"main_menu_button"
+text = "HIGH SCORES"
+
+[node name="CreditsButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=1303872421]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_ljp1k")
+theme_type_variation = &"main_menu_button"
+text = "CREDITS"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=409638705]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_ljp1k")
+theme_type_variation = &"main_menu_button"
+disabled = true
+text = "SETTINGS"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=281105641]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_ljp1k")
+theme_type_variation = &"main_menu_button"
+text = "QUIT GAME"
+
+[node name="Footer" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=661948718]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_delpj")
+theme_override_font_sizes/font_size = 8
+text = "VERSION 0.1.0"
+label_settings = SubResource("LabelSettings_ld3df")
+horizontal_alignment = 1

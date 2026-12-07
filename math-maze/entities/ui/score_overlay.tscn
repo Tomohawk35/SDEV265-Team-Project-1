@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cf7kicc6qrmgb"]
+
+[ext_resource type="StyleBox" uid="uid://1xkdpjqi4r7p" path="res://entities/ui/hud_panel_style.tres" id="1_mrs15"]
+[ext_resource type="Script" uid="uid://dh0erdfvcskfr" path="res://entities/ui/score_overlay.gd" id="2_ltl0s"]
+[ext_resource type="FontFile" uid="uid://chnfaw0nox8vf" path="res://assets/fonts/VT323-Regular.ttf" id="3_hlt4t"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3v8gj"]
+font = ExtResource("3_hlt4t")
+font_size = 12
+font_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0qlx0"]
+font = ExtResource("3_hlt4t")
+font_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+
+[node name="ScoreOverlay" type="PanelContainer" unique_id=261014299]
+custom_minimum_size = Vector2(64, 0)
+offset_right = 64.0
+offset_bottom = 42.0
+theme_override_styles/panel = ExtResource("1_mrs15")
+script = ExtResource("2_ltl0s")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=89058715]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=364982294]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1284996279]
+layout_mode = 2
+text = "SCORE"
+label_settings = SubResource("LabelSettings_3v8gj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreCount" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1165853772]
+layout_mode = 2
+text = "000000"
+label_settings = SubResource("LabelSettings_0qlx0")
+horizontal_alignment = 1
+vertical_alignment = 1

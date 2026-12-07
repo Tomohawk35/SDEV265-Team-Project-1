@@ -1,5 +1,3 @@
-# Nothing is working - use as placeholder 
-
 extends Control
 
 # Button references
@@ -12,8 +10,8 @@ extends Control
 @onready var quit_button: Button = button_container.get_node("QuitButton")
 
 func _ready() -> void:
-	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	#get_tree().paused = false
+	#Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	# Connect button signals
 	new_game_button.pressed.connect(_on_new_game_pressed)
@@ -27,6 +25,8 @@ func _ready() -> void:
 # New Game
 func _on_new_game_pressed() -> void:
 	print("New Game selected")
+	GameManager.new_game()
+
 
 
 # High Scores

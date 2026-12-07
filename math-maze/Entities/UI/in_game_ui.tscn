@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cns00w3mjvpj"]
 
-[ext_resource type="PackedScene" uid="uid://7chcgsna0c8l" path="res://Entities/UI/LivesOverlay.tscn" id="1_21rcw"]
-[ext_resource type="Script" uid="uid://drfa6u7a77wep" path="res://Entities/UI/in_game_ui.gd" id="1_qr473"]
-[ext_resource type="PackedScene" uid="uid://cf7kicc6qrmgb" path="res://Entities/UI/ScoreOverlay.tscn" id="2_8arb0"]
-[ext_resource type="PackedScene" uid="uid://ck14sfy1cvlos" path="res://Entities/UI/KeyOverlay.tscn" id="2_qr473"]
-[ext_resource type="PackedScene" uid="uid://ciojls3dx6a4u" path="res://Entities/UI/PauseMenu.tscn" id="3_qr473"]
+[ext_resource type="Script" uid="uid://drfa6u7a77wep" path="res://entities/ui/in_game_ui.gd" id="1_scxi8"]
+[ext_resource type="PackedScene" uid="uid://7chcgsna0c8l" path="res://entities/ui/lives_overlay.tscn" id="2_ntbpt"]
+[ext_resource type="PackedScene" uid="uid://ck14sfy1cvlos" path="res://entities/ui/key_overlay.tscn" id="3_mflgp"]
+[ext_resource type="PackedScene" uid="uid://cf7kicc6qrmgb" path="res://entities/ui/score_overlay.tscn" id="4_kxmf3"]
+[ext_resource type="PackedScene" uid="uid://ciojls3dx6a4u" path="res://entities/ui/pause_menu.tscn" id="5_sjlbs"]
 
 [node name="InGameUI" type="CanvasLayer" unique_id=1093046005]
-script = ExtResource("1_qr473")
+script = ExtResource("1_scxi8")
 
 [node name="HUD" type="Control" parent="." unique_id=12311424]
 texture_filter = 1
@@ -42,7 +42,7 @@ layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
 
-[node name="LivesOverlay" parent="HUD/MarginContainer/HBoxContainer/LeftHUD" unique_id=1197758710 instance=ExtResource("1_21rcw")]
+[node name="LivesOverlay" parent="HUD/MarginContainer/HBoxContainer/LeftHUD" unique_id=1197758710 instance=ExtResource("2_ntbpt")]
 layout_mode = 2
 
 [node name="CentralSpacer" type="Control" parent="HUD/MarginContainer/HBoxContainer" unique_id=909318462]
@@ -57,11 +57,11 @@ size_flags_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="KeyOverlay" parent="HUD/MarginContainer/HBoxContainer/RightHUD" unique_id=1489681797 instance=ExtResource("2_qr473")]
+[node name="KeyOverlay" parent="HUD/MarginContainer/HBoxContainer/RightHUD" unique_id=1489681797 instance=ExtResource("3_mflgp")]
 layout_mode = 2
 
-[node name="ScoreOverlay" parent="HUD/MarginContainer/HBoxContainer/RightHUD" unique_id=261014299 instance=ExtResource("2_8arb0")]
+[node name="ScoreOverlay" parent="HUD/MarginContainer/HBoxContainer/RightHUD" unique_id=261014299 instance=ExtResource("4_kxmf3")]
 layout_mode = 2
 
-[node name="PauseMenu" parent="HUD" unique_id=1466048603 instance=ExtResource("3_qr473")]
+[node name="PauseMenu" parent="HUD" unique_id=1466048603 instance=ExtResource("5_sjlbs")]
 visible = false

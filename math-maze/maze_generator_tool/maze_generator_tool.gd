@@ -49,6 +49,9 @@ var guaranteed_keys_per_zone : int = 1
 @onready var add_main_path_button: Button = %AddMainPathButton
 @onready var add_doors_button: Button = %AddDoorsButton
 @onready var build_regions_button: Button = %BuildRegionsButton
+@onready var print_maze_button: Button = %PrintMazeButton
+@onready var place_keys_button: Button = %PlaceKeysButton
+@onready var place_monsters_button: Button = %PlaceMonstersButton
 
 func _ready() -> void:
 	difficulty_label.text = str(difficulty)
@@ -60,6 +63,9 @@ func _ready() -> void:
 	add_main_path_button.pressed.connect(add_path)
 	add_doors_button.pressed.connect(determine_door_positions)
 	build_regions_button.pressed.connect(add_regions)
+	place_keys_button.pressed.connect(place_keys)
+	place_monsters_button.pressed.connect(place_monsters)
+	print_maze_button.pressed.connect(print_maze)
 
 
 func _on_generate_button_pressed() -> void:
@@ -109,14 +115,38 @@ func add_path() -> void:
 
 
 func determine_door_positions() -> void:
+	if config == null:
+		return
 	MazeGenerator.determine_door_positions(config)
 	_update_display(config.maze_grid)
 
 
 func add_regions() -> void:
+	if config == null:
+		return
 	MazeGenerator.build_regions(config)
+	MazeGenerator.grow_region_branches(config)
 	_update_display(config.maze_grid)
 
+
+func place_keys() -> void:
+	if config == null:
+		return
+	MazeGenerator.place_keys(config)
+	_update_display(config.maze_grid)
+
+
+func place_monsters() -> void:
+	if config == null:
+		return
+	MazeGenerator.place_monsters(config)
+	_update_display(config.maze_grid)
+
+
+func print_maze() -> void:
+	if config == null:
+		return
+	config.print_details()
 
 
 func _run() -> void:
@@ -415,83 +445,83 @@ func _carve_main_path(grid: Array[Array], start: Vector2i, exit: Vector2i, min_p
 # 	return regions
 
 
-func _grow_region_branches(grid: Array[Array], region: MazeRegion, rng: RandomNumberGenerator, branch_count: int, max_branch_length: int) -> void:
-	for i in branch_count:
-		var root : Vector2i = region.path_tiles.pick_random()
-		_grow_branch(grid, root, region, rng, max_branch_length)
-
-
-func _grow_branch(grid: Array[Array], root: Vector2i, region: MazeRegion, rng: RandomNumberGenerator, max_length: int) -> void:
-	var directions : Array[Vector2i] = DIRS.duplicate()
-	directions.shuffle()
-	var current : Vector2i = root
-	var length : int = rng.randi_range(2, max_length)
-	for i in length:
-		var candidates : Array[Vector2i] = []
-		for dir in directions:
-			var next : Vector2i = current + dir
-			if next.x < 0 or next.y < 0:
-				continue
-			if next.x >= grid[0].size() or next.y >= grid.size():
-				continue
-			if grid[next.y][next.x] != TileType.WALL:
-				continue
-			candidates.append(next)
-		if candidates.is_empty():
-			break
-		var chosen : Vector2i = candidates.pick_random()
-		region.branch_tiles.append(chosen)
-		region.all_tiles.append(chosen)
-		current = chosen
-
-
-
-func _add_extra_branches(grid: Array[Array], branch_count: int) -> void:
-	for i in branch_count:
-		var candidates : Array[Vector2i] = []
-		for y in range(1, grid.size() - 1):
-			for x in range(1, grid[0].size() - 1):
-				if grid[y][x] == TileType.FLOOR:
-					candidates.append(Vector2i(x, y))
-		
-		if candidates.is_empty():
-			return
-		
-		var cell : Vector2i = candidates.pick_random()
-		
-		for d in DIRS:
-			var target : Vector2i = cell + d
-			
-			if target.x <= 0:
-				continue
-			
-			if target.y <= 0:
-				continue
-			
-			if target.x >= grid[0].size() - 1:
-				continue
-			
-			if target.y >= grid.size() - 1:
-				continue
-			
-			grid[target.y][target.x] = TileType.FLOOR
-		
-		#var direction = DIRS.pick_random()
-		#var target : Vector2i = start_cell + direction * 2
-		#if target.x <= 0:
-			#continue
-		#if target.y <= 0:
-			#continue
-		#if target.x >= grid[0].size() - 1:
-			#continue
-		#if target.y >= grid.size() - 1:
-			#continue
-		#if grid[target.y][target.x] != TileType.WALL:
-			#continue
-		#var wall : Vector2i = start_cell + direction
-		#grid[wall.y][wall.x] = TileType.FLOOR
-		#grid[target.y][target.x] = TileType.FLOOR
-
+#func _grow_region_branches(grid: Array[Array], region: MazeRegion, rng: RandomNumberGenerator, branch_count: int, max_branch_length: int) -> void:
+	#for i in branch_count:
+		#var root : Vector2i = region.path_tiles.pick_random()
+		#_grow_branch(grid, root, region, rng, max_branch_length)
+#
+#
+#func _grow_branch(grid: Array[Array], root: Vector2i, region: MazeRegion, rng: RandomNumberGenerator, max_length: int) -> void:
+	#var directions : Array[Vector2i] = DIRS.duplicate()
+	#directions.shuffle()
+	#var current : Vector2i = root
+	#var length : int = rng.randi_range(2, max_length)
+	#for i in length:
+		#var candidates : Array[Vector2i] = []
+		#for dir in directions:
+			#var next : Vector2i = current + dir
+			#if next.x < 0 or next.y < 0:
+				#continue
+			#if next.x >= grid[0].size() or next.y >= grid.size():
+				#continue
+			#if grid[next.y][next.x] != TileType.WALL:
+				#continue
+			#candidates.append(next)
+		#if candidates.is_empty():
+			#break
+		#var chosen : Vector2i = candidates.pick_random()
+		#region.branch_tiles.append(chosen)
+		#region.all_tiles.append(chosen)
+		#current = chosen
+#
+#
+#
+#func _add_extra_branches(grid: Array[Array], branch_count: int) -> void:
+	#for i in branch_count:
+		#var candidates : Array[Vector2i] = []
+		#for y in range(1, grid.size() - 1):
+			#for x in range(1, grid[0].size() - 1):
+				#if grid[y][x] == TileType.FLOOR:
+					#candidates.append(Vector2i(x, y))
+		#
+		#if candidates.is_empty():
+			#return
+		#
+		#var cell : Vector2i = candidates.pick_random()
+		#
+		#for d in DIRS:
+			#var target : Vector2i = cell + d
+			#
+			#if target.x <= 0:
+				#continue
+			#
+			#if target.y <= 0:
+				#continue
+			#
+			#if target.x >= grid[0].size() - 1:
+				#continue
+			#
+			#if target.y >= grid.size() - 1:
+				#continue
+			#
+			#grid[target.y][target.x] = TileType.FLOOR
+		#
+		##var direction = DIRS.pick_random()
+		##var target : Vector2i = start_cell + direction * 2
+		##if target.x <= 0:
+			##continue
+		##if target.y <= 0:
+			##continue
+		##if target.x >= grid[0].size() - 1:
+			##continue
+		##if target.y >= grid.size() - 1:
+			##continue
+		##if grid[target.y][target.x] != TileType.WALL:
+			##continue
+		##var wall : Vector2i = start_cell + direction
+		##grid[wall.y][wall.x] = TileType.FLOOR
+		##grid[target.y][target.x] = TileType.FLOOR
+#
 
 
 

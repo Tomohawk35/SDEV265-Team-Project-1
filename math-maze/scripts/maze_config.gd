@@ -1,6 +1,11 @@
 extends Resource
 class_name MazeConfig
 
+const MONSTER_COUNT_RANGE : Vector2i = Vector2i(8, 25)
+const REGION_BRANCH_COUNT_RANGE : Vector2i = Vector2i(2, 4)
+const MAX_DIFFICULTY : int = 10
+
+
 @export var difficulty : int
 
 @export var width : int
@@ -33,21 +38,34 @@ class_name MazeConfig
 @export var exit_position : Vector2i = Vector2i(-1, -1)
 @export var main_path : Array[Vector2i]
 @export var num_doors : int = -1
+@export var region_branch_count : int = 1
+@export var region_branch_max_length : int = 6
 @export var door_indices : Array[int] = []
 @export var door_positions : Array[Vector2i] = []
 @export var regions : Array[MazeRegion] = []
 @export var maze_grid : Array[Array] = []
+@export var monster_positions : Array[Vector2i] = []
+@export var monster_count : int = 0
 
 
 func _init(_difficulty: int = 1) -> void:
 	difficulty = _difficulty
-	width = 25 + randi_range(2, 5) * difficulty
-	height = 25 + randi_range(2, 5) * difficulty
-	num_doors = (difficulty)
+	var difficulty_factor : float = float(difficulty) / MAX_DIFFICULTY
+	width = 20 + randi_range(1, 2) * difficulty
+	height = 20 + randi_range(1, 2) * difficulty
+	num_doors = lerp(2, 5, difficulty_factor)
+	region_branch_count = lerp(
+		REGION_BRANCH_COUNT_RANGE.x,
+		REGION_BRANCH_COUNT_RANGE.y,
+		difficulty_factor
+	)
+	monster_count = lerp(
+		MONSTER_COUNT_RANGE.x,
+		MONSTER_COUNT_RANGE.y,
+		difficulty_factor
+	)
 
-	#const MIN_DIST_BETWEEN_START_AND_EXIT : int = 4
-#const MIN_PATH_LENGTH : int = 15
-#const MOVE_TOWARDS_EXIT_PROBABILITY : float = 0.55
+
 
 
 func print_details() -> void:

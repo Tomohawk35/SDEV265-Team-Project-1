@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dk8c2plh38kmw"]
+
+[ext_resource type="Texture2D" uid="uid://buxq1j30wvs3f" path="res://assets/art/player_idle.png" id="1_symyc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qytdv"]
+size = Vector2(16, 16)
+
+[node name="Player" type="StaticBody2D" unique_id=867922287]
+metadata/player = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1273511558]
+shape = SubResource("RectangleShape2D_qytdv")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=471883638]
+modulate = Color(0.9943456, 0.112843774, 0.9852125, 1)
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(0, -13)
+texture = ExtResource("1_symyc")

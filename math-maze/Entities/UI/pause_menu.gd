@@ -1,15 +1,17 @@
 extends CanvasLayer
+class_name PauseMenu
 
 @onready var menu = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonContainer
 
-@onready var resume_button = menu.get_node("ResumeButton")
-@onready var settings_button = menu.get_node("SettingsButton")
-@onready var new_game_button = menu.get_node("NewGameButton")
-@onready var quit_button = menu.get_node("QuitButton")
+
+@onready var resume_button: Button = %ResumeButton
+@onready var settings_button: Button = %SettingsButton
+@onready var new_game_button: Button = %NewGameButton
+@onready var quit_button: Button = %QuitButton
 
 
 func _ready():
-	process_mode = Node.PROCESS_MODE_ALWAYS
+	#process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 
 	resume_button.pressed.connect(resume_game)
@@ -18,7 +20,7 @@ func _ready():
 	quit_button.pressed.connect(quit_game)
 
 
-func _input(event):
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		if visible:
 			resume_game()

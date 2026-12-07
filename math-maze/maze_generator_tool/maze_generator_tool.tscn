@@ -98,6 +98,21 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Build Regions"
 
+[node name="PlaceKeysButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1704157320]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Place Keys"
+
+[node name="PlaceMonstersButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1281794643]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Place Monsters"
+
+[node name="PrintMazeButton" type="Button" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1544228674]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Print Maze"
+
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1625345577]
 layout_mode = 2
 theme_override_constants/separation = 8
