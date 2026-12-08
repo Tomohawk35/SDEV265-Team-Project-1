@@ -1,0 +1,38 @@
+Date: December 6, 2026
+Time: 8:00 PM EST
+Recorder: Tyler Howard
+
+
+Attendees:
+	Tyler Howard
+	Alex Sampson
+	Jalen Gillespie
+	Morgan Taylor
+
+
+Agenda: 
+	Discuss code and next tasks
+
+
+General Updates:
+	Andrew will be back tomorrow
+	Alex will be out Dec 6 - Dec 13
+	Tyler M did a fantastic job on the UI
+	Huge progress made on putting game together. Next steps:
+		Add score and time saving
+		Add levels 3-10
+		Add check to return to menu after level 10
+		Add music and sound effects
+		Add visual feedback across game
+
+
+
+Action Items (Description / Assignee):
+	Andrew: Help with docs and presentation
+	Tyler M: Create leaderboard page
+	Alex: Help out where possible while on work trip
+	Tyler H: Finish up tasks listed above and create executable for testers to start work on
+	Morgan / Jalen : Continue working on next set of docs
+	Andrew / Jalen : Prepare list of test cases to be ready for testing
+	EVERYONE: Look at and revise the Project Plan based on the feedback. We will need to turn in an updated version.
+	
