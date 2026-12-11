@@ -1,8 +1,9 @@
 extends CanvasLayer
 class_name PauseMenu
 
-@onready var menu = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonContainer
+signal resume_game
 
+@onready var menu = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonContainer
 
 @onready var resume_button: Button = %ResumeButton
 @onready var settings_button: Button = %SettingsButton
@@ -11,23 +12,21 @@ class_name PauseMenu
 
 
 func _ready():
-	#process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
-
-	resume_button.pressed.connect(resume_game)
+	resume_button.pressed.connect(_on_resume_button_pressed)
 	settings_button.pressed.connect(open_settings)
 	new_game_button.pressed.connect(new_game)
 	quit_button.pressed.connect(quit_game)
 
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		if visible:
-			resume_game()
-		else:
-			pause_game()
-
-		get_viewport().set_input_as_handled()
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("ui_cancel"):
+		#if visible:
+			#resume_game()
+		#else:
+			#pause_game()
+#
+		#get_viewport().set_input_as_handled()
 
 
 func pause_game():
@@ -36,9 +35,8 @@ func pause_game():
 	resume_button.grab_focus()
 
 
-func resume_game():
-	hide()
-	get_tree().paused = false
+func _on_resume_button_pressed() -> void:
+	resume_game.emit()
 
 
 func open_settings():
@@ -46,8 +44,7 @@ func open_settings():
 
 
 func new_game():
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	GameManager.new_game()
 
 
 func quit_game():

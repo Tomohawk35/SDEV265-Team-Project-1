@@ -54,10 +54,26 @@ func _load_level() -> void:
 	var level_scene : PackedScene = ResourceLoader.load(LEVEL_SCENE_UID)
 	if level_scene:
 		var level_instance : LevelScene = level_scene.instantiate() as LevelScene
-		level_instance.initialize_level(run_data.level_runs.keys().back())
-		get_tree().change_scene_to_node(level_instance)
+		var level_difficulty : int = run_data.level_runs.keys().back()
+		if level_difficulty == 10:
+			_game_completed()
+		else:
+			level_instance.initialize_level(level_difficulty)
+			get_tree().change_scene_to_node(level_instance)
+
+
+func _game_completed() -> void:
+	# TODO: Save data 
+	run_data = null
+	return_to_main_menu()
 
 
 func game_over() -> void:
+	# TODO: Store run data
+	run_data = null
+	get_tree().change_scene_to_packed(MAIN_MENU)
+
+
+func return_to_main_menu() -> void:
 	run_data = null
 	get_tree().change_scene_to_packed(MAIN_MENU)

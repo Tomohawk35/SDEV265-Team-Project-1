@@ -31,6 +31,7 @@ func _ready() -> void:
 	math_popup.hide()
 	math_popup.question_answered.connect(_on_question_answered)
 	GameManager.run_data.no_lives_left.connect(_on_no_lives_left)
+	pause_menu.resume_game.connect(_on_resume_game)
 	level_label.text = "LEVEL " + str(level_idx)
 	time_active = true
 
@@ -41,6 +42,7 @@ func _process(delta: float) -> void:
 		var minutes : int = floori(time_elapsed / 60)
 		var seconds : int = floori(time_elapsed - (minutes * 60))
 		time_label.text = "%02d:%02d" % [minutes, seconds]
+
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
@@ -195,3 +197,8 @@ func _on_question_answered(is_correct: bool) -> void:
 
 func _on_no_lives_left() -> void:
 	GameManager.game_over()
+
+
+func _on_resume_game() -> void:
+	current_state = States.PLAYING
+	pause_menu.hide()
