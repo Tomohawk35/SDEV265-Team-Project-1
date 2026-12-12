@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://d1frk6x7qa0rx"]
+
+[ext_resource type="Script" uid="uid://bd7w70wl83881" path="res://autoload/audio_manager.gd" id="1_kipf1"]
+[ext_resource type="AudioStream" uid="uid://gxkj74bvhq3h" path="res://assets/bgm/nocopyrightsound633-arcade-beat-323176.mp3" id="2_pp21f"]
+[ext_resource type="AudioStream" uid="uid://bhgqbn36jai8k" path="res://assets/sfx/cancel_1_jdsherbert.wav" id="3_eg3rh"]
+[ext_resource type="AudioStream" uid="uid://ccu74hx2xf2pa" path="res://assets/sfx/cancel_2_jdsherbert.wav" id="4_q0reb"]
+[ext_resource type="AudioStream" uid="uid://borwkdacdta4d" path="res://assets/sfx/error_jdsherbert.wav" id="5_iyo06"]
+[ext_resource type="AudioStream" uid="uid://cfyhn6cd8ws0j" path="res://assets/sfx/popup_close_jdsherbert.wav" id="6_hdpxa"]
+[ext_resource type="AudioStream" uid="uid://krqs7hoj6ho3" path="res://assets/sfx/popup_open_jdsherbert.wav" id="7_khm0l"]
+[ext_resource type="AudioStream" uid="uid://4llfyqps3koq" path="res://assets/sfx/select_jdsherbert.wav" id="8_4ofsv"]
+
+[node name="AudioManager" type="Node" unique_id=1508650375]
+script = ExtResource("1_kipf1")
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=763650068]
+stream = ExtResource("2_pp21f")
+autoplay = true
+bus = &"BGM"
+parameters/looping = true
+
+[node name="Cancel1Player" type="AudioStreamPlayer" parent="." unique_id=302914919]
+stream = ExtResource("3_eg3rh")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="Cancel2Player" type="AudioStreamPlayer" parent="." unique_id=864513170]
+stream = ExtResource("4_q0reb")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="ErrorPlayer" type="AudioStreamPlayer" parent="." unique_id=1344664218]
+stream = ExtResource("5_iyo06")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="PopupClosePlayer" type="AudioStreamPlayer" parent="." unique_id=570213887]
+stream = ExtResource("6_hdpxa")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="PopupOpenPlayer" type="AudioStreamPlayer" parent="." unique_id=1514152732]
+stream = ExtResource("7_khm0l")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="SelectPlayer" type="AudioStreamPlayer" parent="." unique_id=1632507015]
+stream = ExtResource("8_4ofsv")
+max_polyphony = 4
+bus = &"SFX"

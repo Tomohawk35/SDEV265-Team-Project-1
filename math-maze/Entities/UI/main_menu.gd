@@ -1,49 +1,133 @@
 extends Control
 
-# Button references
-@onready var button_container: VBoxContainer = $CenterContainer/MarginContainer/VBoxContainer/ButtonContainer
 
-@onready var new_game_button: Button = button_container.get_node("NewGameButton")
-@onready var high_score_button: Button = button_container.get_node("HighScoreButton")
-@onready var credits_button: Button = button_container.get_node("CreditsButton")
-@onready var settings_button: Button = button_container.get_node("SettingsButton")
-@onready var quit_button: Button = button_container.get_node("QuitButton")
+@onready var new_game_button: Button = %NewGameButton
+@onready var high_score_button: Button = %HighScoreButton
+@onready var credits_button: Button = %CreditsButton
+@onready var settings_button: Button = %SettingsButton
+@onready var quit_button: Button = %QuitButton
+
+@onready var menu_container: CenterContainer = %MenuContainer
+
+@onready var settings_container: VBoxContainer = %SettingsContainer
+@onready var master_slider: HSlider = %MasterSlider
+@onready var master_value_label: Label = %MasterValueLabel
+@onready var bgm_slider: HSlider = %BGMSlider
+@onready var bgm_value_label: Label = %BGMValueLabel
+@onready var sfx_slider: HSlider = $SettingsContainer/HBoxContainer2/SFXSlider
+@onready var sfx_value_label: Label = %SFXValueLabel
+@onready var settings_back_button: Button = %SettingsBackButton
+
+@onready var credits_container: VBoxContainer = %CreditsContainer
+@onready var credits_back_button: Button = %CreditsBackButton
 
 func _ready() -> void:
-	#get_tree().paused = false
-	#Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	menu_container.show()
+	settings_container.hide()
+	credits_container.hide()
+	
+	var master_value : float = AudioManager.get_master_volume()
+	master_value_label.text = str(master_value)
+	master_slider.value = master_value
+	
+	var bgm_value : float = AudioManager.get_bgm_volume()
+	bgm_value_label.text = str(bgm_value)
+	bgm_slider.value = bgm_value
+	
+	var sfx_value : float = AudioManager.get_sfx_volume()
+	sfx_value_label.text = str(sfx_value)
+	sfx_slider.value = sfx_value
 
-	# Connect button signals
+	new_game_button.mouse_entered.connect(_on_button_hover)
+	high_score_button.mouse_entered.connect(_on_button_hover)
+	credits_button.mouse_entered.connect(_on_button_hover)
+	settings_button.mouse_entered.connect(_on_button_hover)
+	quit_button.mouse_entered.connect(_on_button_hover)
+	settings_back_button.mouse_entered.connect(_on_button_hover)
+	bgm_slider.mouse_entered.connect(_on_button_hover)
+	sfx_slider.mouse_entered.connect(_on_button_hover)
+	master_slider.mouse_entered.connect(_on_button_hover)
+	
+	bgm_slider.drag_started.connect(_on_button_click)
+	sfx_slider.drag_started.connect(_on_button_click)
+	master_slider.drag_started.connect(_on_button_click)
+	
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	high_score_button.pressed.connect(_on_high_score_pressed)
 	credits_button.pressed.connect(_on_credits_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	
+	settings_back_button.pressed.connect(_on_settings_back_button_pressed)
+	bgm_slider.value_changed.connect(_on_bgm_slider_value_changed)
+	sfx_slider.value_changed.connect(_on_sfx_slider_value_changed)
+	master_slider.value_changed.connect(_on_master_slider_value_changed)
+	
+	credits_back_button.pressed.connect(_on_credits_back_button_pressed)
 
-# I need to connect each button later
 
-# New Game
 func _on_new_game_pressed() -> void:
-	print("New Game selected")
 	GameManager.new_game()
 
 
-
-# High Scores
 func _on_high_score_pressed() -> void:
+	# TODO: Add high scores
 	print("High Scores selected")
 
 
-# Credits
 func _on_credits_pressed() -> void:
-	print("Credits selected")
+	AudioManager.popup_open_player.play()
+	menu_container.hide()
+	credits_container.show()
 
 
-# Settings
 func _on_settings_pressed() -> void:
-	print("Settings selected")
+	AudioManager.popup_open_player.play()
+	menu_container.hide()
+	settings_container.show()
 
 
-# Quit Game
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_settings_back_button_pressed() -> void:
+	AudioManager.popup_close_player.play()
+	AudioManager.save_settings()
+	settings_container.hide()
+	menu_container.show()
+
+
+func _on_credits_back_button_pressed() -> void:
+	AudioManager.popup_close_player.play()
+	credits_container.hide()
+	menu_container.show()
+
+
+func _on_master_slider_value_changed(value: float) -> void:
+	AudioManager.set_master_volume(value)
+	master_value_label.text = str(value)
+
+
+func _on_bgm_slider_value_changed(value: float) -> void:
+	AudioManager.set_bgm_volume(value)
+	bgm_value_label.text = str(value)
+
+
+func _on_sfx_slider_value_changed(value: float) -> void:
+	AudioManager.set_sfx_volume(value)
+	sfx_value_label.text = str(value)
+
+
+func percent_to_db(value: float) -> float:
+	if value <= 0:
+		return -80.0
+	return linear_to_db(value / 100.0)
+
+
+func _on_button_hover() -> void:
+	AudioManager.cancel_1_player.play()
+
+
+func _on_button_click() -> void:
+	AudioManager.select_player.play()

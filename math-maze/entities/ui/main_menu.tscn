@@ -63,7 +63,9 @@ texture = ExtResource("2_5gu82")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1677983444]
+[node name="MenuContainer" type="CenterContainer" parent="." unique_id=1677983444]
+unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,15 +73,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer" unique_id=779690305]
+[node name="MarginContainer" type="MarginContainer" parent="MenuContainer" unique_id=779690305]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer" unique_id=1371286462]
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuContainer/MarginContainer" unique_id=1371286462]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="Logo" type="TextureRect" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1106247977]
+[node name="Logo" type="TextureRect" parent="MenuContainer/MarginContainer/VBoxContainer" unique_id=1106247977]
 texture_filter = 1
 custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
@@ -88,69 +90,227 @@ texture = ExtResource("3_psvqh")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1363199118]
+[node name="Title" type="Label" parent="MenuContainer/MarginContainer/VBoxContainer" unique_id=1363199118]
 layout_mode = 2
 text = "MATH MAZE"
 label_settings = SubResource("LabelSettings_18rt8")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Tagline" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=2060044217]
+[node name="Tagline" type="Label" parent="MenuContainer/MarginContainer/VBoxContainer" unique_id=2060044217]
 layout_mode = 2
 text = "SOLVE. UNLOCK. ESCAPE."
 label_settings = SubResource("LabelSettings_im0yt")
 horizontal_alignment = 1
 
-[node name="Separator" type="HSeparator" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=73265268]
+[node name="Separator" type="HSeparator" parent="MenuContainer/MarginContainer/VBoxContainer" unique_id=73265268]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/separator = SubResource("StyleBoxLine_18rt8")
 
-[node name="ButtonContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1963254532]
+[node name="MainButtonContainer" type="VBoxContainer" parent="MenuContainer/MarginContainer/VBoxContainer" unique_id=1963254532]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="NewGameButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=339174900]
+[node name="NewGameButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainButtonContainer" unique_id=339174900]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("5_ljp1k")
 theme_type_variation = &"main_menu_button"
 text = "NEW GAME"
 
-[node name="HighScoreButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=242717470]
+[node name="HighScoreButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainButtonContainer" unique_id=242717470]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("5_ljp1k")
 theme_type_variation = &"main_menu_button"
+disabled = true
 text = "HIGH SCORES"
 
-[node name="CreditsButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=1303872421]
+[node name="CreditsButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainButtonContainer" unique_id=1303872421]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("5_ljp1k")
 theme_type_variation = &"main_menu_button"
 text = "CREDITS"
 
-[node name="SettingsButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=409638705]
+[node name="SettingsButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainButtonContainer" unique_id=409638705]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("5_ljp1k")
 theme_type_variation = &"main_menu_button"
-disabled = true
 text = "SETTINGS"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=281105641]
+[node name="QuitButton" type="Button" parent="MenuContainer/MarginContainer/VBoxContainer/MainButtonContainer" unique_id=281105641]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("5_ljp1k")
 theme_type_variation = &"main_menu_button"
 text = "QUIT GAME"
 
-[node name="Footer" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=661948718]
+[node name="Footer" type="Label" parent="MenuContainer/MarginContainer/VBoxContainer" unique_id=661948718]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_delpj")
 theme_override_font_sizes/font_size = 8
 text = "VERSION 0.1.0"
 label_settings = SubResource("LabelSettings_ld3df")
 horizontal_alignment = 1
+
+[node name="SettingsContainer" type="VBoxContainer" parent="." unique_id=1802012767]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="SettingsContainer" unique_id=1185847263]
+layout_mode = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_18rt8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="SettingsContainer" unique_id=1884270217]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_18rt8")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="SettingsContainer" unique_id=1796468088]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsContainer/HBoxContainer3" unique_id=1384029256]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="SettingsContainer/HBoxContainer3" unique_id=744642115]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(172, 0)
+layout_mode = 2
+value = 100.0
+
+[node name="MasterValueLabel" type="Label" parent="SettingsContainer/HBoxContainer3" unique_id=1592490678]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "100"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsContainer" unique_id=903575466]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsContainer/HBoxContainer" unique_id=1837907488]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Music"
+
+[node name="BGMSlider" type="HSlider" parent="SettingsContainer/HBoxContainer" unique_id=1613957285]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(172, 0)
+layout_mode = 2
+
+[node name="BGMValueLabel" type="Label" parent="SettingsContainer/HBoxContainer" unique_id=1065744692]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "100"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SettingsContainer" unique_id=1581081346]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsContainer/HBoxContainer2" unique_id=618373469]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="SettingsContainer/HBoxContainer2" unique_id=913752875]
+custom_minimum_size = Vector2(172, 0)
+layout_mode = 2
+
+[node name="SFXValueLabel" type="Label" parent="SettingsContainer/HBoxContainer2" unique_id=999294986]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "100"
+
+[node name="SettingsBackButton" type="Button" parent="SettingsContainer" unique_id=1541501081]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_ljp1k")
+theme_type_variation = &"main_menu_button"
+text = "Back"
+
+[node name="CreditsContainer" type="VBoxContainer" parent="." unique_id=1335728636]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(164, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="CreditsContainer" unique_id=998145566]
+layout_mode = 2
+text = "Credits"
+label_settings = SubResource("LabelSettings_18rt8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="CreditsContainer" unique_id=266665909]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_18rt8")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CreditsContainer" unique_id=702828903]
+custom_minimum_size = Vector2(164, 148)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="CreditsContainer/ScrollContainer" unique_id=610697992]
+custom_minimum_size = Vector2(164, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Team Members: Tyler Howard, Morgan Taylor, Andrew Smith, Alex Sampson, Jalen Gillespie, Tyler Mathes
+
+Programmers: Tyler Howard, Alex Sampson, Tyler Mathes
+
+UI Design: Tyler Mathes
+
+Artwork: Morgan Tayler, Andrew Smith
+
+Testers: Jalen Gillespie
+
+Sounds by JDSherbert – https://jdsherbert.itch.io"
+autowrap_mode = 2
+
+[node name="CreditsBackButton" type="Button" parent="CreditsContainer" unique_id=333020937]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("5_ljp1k")
+theme_type_variation = &"main_menu_button"
+text = "Back"

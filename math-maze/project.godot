@@ -17,9 +17,14 @@ boot_splash/bg_color=Color(0.16862746, 0.14901961, 0.1882353, 1)
 config/icon="res://icon.svg"
 boot_splash/minimum_display_time=10
 
+[audio]
+
+buses/default_bus_layout="uid://ctbdtju6i8nwv"
+
 [autoload]
 
 GameManager="*uid://dolfxmv3y17fe"
+AudioManager="*uid://d1frk6x7qa0rx"
 
 [display]
 
