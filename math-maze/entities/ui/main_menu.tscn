@@ -151,6 +151,7 @@ theme_type_variation = &"main_menu_button"
 text = "QUIT GAME"
 
 [node name="Footer" type="Label" parent="MenuContainer/MarginContainer/VBoxContainer" unique_id=661948718]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_delpj")
 theme_override_font_sizes/font_size = 8

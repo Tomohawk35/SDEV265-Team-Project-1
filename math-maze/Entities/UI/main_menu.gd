@@ -20,8 +20,10 @@ extends Control
 
 @onready var credits_container: VBoxContainer = %CreditsContainer
 @onready var credits_back_button: Button = %CreditsBackButton
+@onready var footer: Label = %Footer
 
 func _ready() -> void:
+	footer.text = "VERSION " + str(ProjectSettings.get_setting("application/config/version"))
 	menu_container.show()
 	settings_container.hide()
 	credits_container.hide()
