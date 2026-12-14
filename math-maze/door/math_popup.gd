@@ -26,20 +26,61 @@ var difficulty_level : int = 1
 	#else:
 		#question_label.add_theme_font_size_override("font_size", 22)
 
-func _ready() -> void:
-	answer_input.call_deferred("grab_focus")
+func _ready() -> void: # Removed call to 
+	submit_button.pressed.connect(_on_submit)
+	answer_input.text_submitted.connect(_on_text_submitted)
+	visibility_changed.connect(_on_visibility_changed)
 
 	if is_endless:
 		generate_endless_problem(difficulty_level)
 	else:
 		generate_problem(difficulty_level)
 
-	submit_button.pressed.connect(_on_submit)
+# Promp for auto function 
+	_on_visibility_changed()
 
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("enter"):
-		_on_submit()
+# Adjusted the auto focus when the popup becomes visible
+func _on_visibility_changed() -> void:
+	if is_visible_in_tree():
+		answer_input.clear()
+		_focus_answer_input.call_deferred()
+
+
+# Focus / auto selection for the answer text box
+func _focus_answer_input() -> void:
+	await get_tree().process_frame
+
+	if not is_visible_in_tree():
+		return
+
+	answer_input.grab_focus() # section for keyboard functions and typing with clicking. 57-59
+	answer_input.edit()
+	answer_input.caret_column = answer_input.text.length()
+
+
+# Submit answer when Enter is pressed / updated for lineedit
+func _on_text_submitted(_answer: String) -> void:
+	_on_submit()
+
+# Section Added ^ L29-L64 
+
+# Original code - L70-L83 / Please 
+
+#func _ready() -> void:
+#	answer_input.call_deferred("grab_focus")
+
+#	if is_endless:
+#		generate_endless_problem(difficulty_level)
+#	else:
+#		generate_problem(difficulty_level)
+
+#	submit_button.pressed.connect(_on_submit)
+
+
+#func _input(event: InputEvent) -> void:
+#	if event.is_action_pressed("enter"):
+#		_on_submit()
 
 
 func generate_problem(level: int) -> void:
