@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://2du863u53bp7"]
 
-[ext_resource type="PackedScene" uid="uid://dk8c2plh38kmw" path="res://Entities/player/player.tscn" id="1_4kq11"]
-[ext_resource type="PackedScene" uid="uid://cm1l7ybwoecjt" path="res://Entities/enemy/enemy.tscn" id="2_8m1po"]
+[ext_resource type="PackedScene" uid="uid://dk8c2plh38kmw" path="res://entities/player/player.tscn" id="1_4kq11"]
+[ext_resource type="PackedScene" uid="uid://cm1l7ybwoecjt" path="res://entities/enemy/enemy.tscn" id="2_8m1po"]
 [ext_resource type="Texture2D" uid="uid://1g3yhjvbdymi" path="res://assets/art/math_maze_tileset.png" id="2_ym04m"]
 [ext_resource type="Texture2D" uid="uid://dw5bgi6xy7081" path="res://assets/art/keysprite.png" id="7_x1b4f"]
 

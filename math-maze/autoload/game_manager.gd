@@ -30,6 +30,7 @@ func load_json_dict(file_path: String) -> Dictionary:
 
 func new_game() -> void:
 	run_data = RunData.new()
+	run_data.level_runs[8] = LevelRunData.new()
 	_load_level()
 	#var level_scene : PackedScene = ResourceLoader.load(LEVEL_SCENE_UID)
 	#if level_scene:

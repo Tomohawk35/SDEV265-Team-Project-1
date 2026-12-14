@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://d3r512v2opsno"]
 
-[ext_resource type="FontFile" uid="uid://chnfaw0nox8vf" path="res://assets/Fonts/VT323-Regular.ttf" id="1_7xpnf"]
+[ext_resource type="FontFile" uid="uid://chnfaw0nox8vf" path="res://assets/fonts/VT323-Regular.ttf" id="1_7xpnf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_30lgb"]
 bg_color = Color(0.21960784, 0.13333334, 0.21960784, 1)

@@ -106,6 +106,7 @@ func attempt_move(new_pos: Vector2i) -> void:
 			if GameManager.run_data.get_level_data().has_key():
 				AudioManager.popup_open_player.play()
 				GameManager.run_data.get_level_data().remove_key()
+				layout_data[new_pos.y][new_pos.x] = MazeGenerator.TileType.FLOOR
 				move_to(new_pos)
 			else:
 				AudioManager.error_player.play()

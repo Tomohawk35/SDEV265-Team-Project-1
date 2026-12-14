@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dk5mr42u682iy" path="res://level_scene/level_scene.gd" id="1_cueum"]
 [ext_resource type="TileSet" uid="uid://2du863u53bp7" path="res://data/tile_set.tres" id="2_0j14v"]
-[ext_resource type="PackedScene" uid="uid://7chcgsna0c8l" path="res://Entities/UI/lives_overlay.tscn" id="4_0j14v"]
-[ext_resource type="PackedScene" uid="uid://ck14sfy1cvlos" path="res://Entities/UI/key_overlay.tscn" id="5_7eacs"]
+[ext_resource type="PackedScene" uid="uid://7chcgsna0c8l" path="res://entities/ui/lives_overlay.tscn" id="4_0j14v"]
+[ext_resource type="PackedScene" uid="uid://ck14sfy1cvlos" path="res://entities/ui/key_overlay.tscn" id="5_7eacs"]
 [ext_resource type="PackedScene" uid="uid://dan15bjrk3vk2" path="res://door/math_popup.tscn" id="5_qno45"]
 [ext_resource type="Theme" uid="uid://d3r512v2opsno" path="res://data/game_ui_theme.tres" id="6_7eacs"]
-[ext_resource type="PackedScene" uid="uid://cf7kicc6qrmgb" path="res://Entities/UI/score_overlay.tscn" id="6_ftmae"]
-[ext_resource type="PackedScene" uid="uid://ciojls3dx6a4u" path="res://Entities/UI/pause_menu.tscn" id="6_o4p60"]
+[ext_resource type="PackedScene" uid="uid://cf7kicc6qrmgb" path="res://entities/ui/score_overlay.tscn" id="6_ftmae"]
+[ext_resource type="PackedScene" uid="uid://ciojls3dx6a4u" path="res://entities/ui/pause_menu.tscn" id="6_o4p60"]
 
 [node name="LevelScene" type="Node2D" unique_id=1490699729 node_paths=PackedStringArray("tile_map_layer", "object_layer", "camera_2d")]
 y_sort_enabled = true
@@ -17,6 +17,7 @@ object_layer = NodePath("ObjectLayer")
 camera_2d = NodePath("Camera2D")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1973825354]
+z_index = -1
 tile_set = ExtResource("2_0j14v")
 
 [node name="ObjectLayer" type="TileMapLayer" parent="." unique_id=1066848264]
