@@ -82,25 +82,6 @@ func _focus_answer_input() -> void:
 func _on_text_submitted(_answer: String) -> void:
 	_on_submit()
 
-# Section Added ^ L29-L64 
-
-# Original code - L70-L83 / Please 
-
-#func _ready() -> void:
-#	answer_input.call_deferred("grab_focus")
-
-#	if is_endless:
-#		generate_endless_problem(difficulty_level)
-#	else:
-#		generate_problem(difficulty_level)
-
-#	submit_button.pressed.connect(_on_submit)
-
-
-#func _input(event: InputEvent) -> void:
-#	if event.is_action_pressed("enter"):
-#		_on_submit()
-
 
 func generate_problem(level: int) -> void:
 	#show()
@@ -391,6 +372,7 @@ func open() -> void:
 func _on_submit():
 	if answer_input.text.strip_edges() == "":
 		return
+	timer.stop()
 	var player_answer : int = int(answer_input.text)
 	if player_answer == correct_answer:
 		question_answered.emit(true)
