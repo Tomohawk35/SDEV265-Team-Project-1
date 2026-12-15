@@ -146,7 +146,7 @@ func update_camera_position() -> void:
 func initialize_level(_level_idx: int) -> void:
 	level_idx = _level_idx
 	var map_layout : Array = GameManager.level_layouts["level"][str(level_idx)]
-	layout_data = map_layout
+	layout_data = map_layout.duplicate(true)
 	
 	# Setup base tile map layer
 	for y in range(map_layout.size()):
