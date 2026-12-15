@@ -3,17 +3,22 @@ class_name MathPopup
 
 signal question_answered(is_correct: bool)
 
+const DEFAULT_TEXT_COLOR : Color = Color(0.976, 0.827, 0.902)
+const CRITICAL_COLOR : Color = Color.RED
+
 var correct_answer : int = 0
-var enemy_ref
+#var enemy_ref
+var tween : Tween
 
 # Change this later when you hook it into level selection
 var is_endless : bool = false
 var difficulty_level : int = 1
 
-
 @export var question_label: Label
 @export var answer_input: LineEdit
 @export var submit_button: Button
+@export var time_label: Label
+@export var timer: Timer
 
 
 #func adjust_question_font():
@@ -30,14 +35,23 @@ func _ready() -> void: # Removed call to
 	submit_button.pressed.connect(_on_submit)
 	answer_input.text_submitted.connect(_on_text_submitted)
 	visibility_changed.connect(_on_visibility_changed)
+	timer.timeout.connect(_on_timer_timeout)
 
-	if is_endless:
-		generate_endless_problem(difficulty_level)
-	else:
-		generate_problem(difficulty_level)
+	#if is_endless:
+		#generate_endless_problem(difficulty_level)
+	#else:
+		#generate_problem(difficulty_level)
 
 # Promp for auto function 
 	_on_visibility_changed()
+
+
+func _process(_delta: float) -> void:
+	if !visible:
+		return
+	time_label.text = "%.2f" % timer.time_left
+	var weight_value : float = (timer.wait_time - timer.time_left) / timer.wait_time
+	time_label.modulate.lerp(Color.RED, weight_value )
 
 
 # Adjusted the auto focus when the popup becomes visible
@@ -45,6 +59,11 @@ func _on_visibility_changed() -> void:
 	if is_visible_in_tree():
 		answer_input.clear()
 		_focus_answer_input.call_deferred()
+
+
+func _on_timer_timeout() -> void:
+	question_answered.emit(false)
+	hide()
 
 
 # Focus / auto selection for the answer text box
@@ -84,7 +103,7 @@ func _on_text_submitted(_answer: String) -> void:
 
 
 func generate_problem(level: int) -> void:
-	show()
+	#show()
 	answer_input.text = ""
 	var num1
 	var num2
@@ -203,7 +222,8 @@ func generate_problem(level: int) -> void:
 
 			correct_answer = a + (b * c)
 			question_label.text = "What is " + str(a) + " + " + str(b) + " × " + str(c) + "?"
-
+	
+	open()
 	answer_input.grab_focus.call_deferred()
 	
 	#adjust_question_font()
@@ -350,6 +370,22 @@ func generate_endless_problem(level: int) -> void:
 				question_label.text = "What is %d × %d + %d - %d × %d?" % [num1, num2, num3, num4, num5]
 
 	#adjust_question_font()
+	open()
+	answer_input.grab_focus.call_deferred()
+
+
+func open() -> void:
+	show()
+	var duration : float = 10.0
+	timer.start(duration)
+	time_label.text = str(duration)
+	time_label.add_theme_color_override("font_color", DEFAULT_TEXT_COLOR)
+	if tween and tween.is_running():
+		tween.kill()
+	tween = create_tween()
+	tween.tween_property(time_label, "theme_override_colors/font_color", CRITICAL_COLOR, duration)
+	
+	#time_label.add_theme_color_override("font_color", CRITICAL_COLOR)
 
 
 func _on_submit():

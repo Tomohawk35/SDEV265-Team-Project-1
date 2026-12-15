@@ -15,7 +15,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="MathPopup" type="Control" unique_id=1756273575 node_paths=PackedStringArray("question_label", "answer_input", "submit_button")]
+[node name="MathPopup" type="Control" unique_id=1756273575 node_paths=PackedStringArray("question_label", "answer_input", "submit_button", "time_label", "timer")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -27,6 +27,8 @@ script = ExtResource("1_5qtx2")
 question_label = NodePath("Panel/MarginContainer/VBoxContainer/QuestionLabel")
 answer_input = NodePath("Panel/MarginContainer/VBoxContainer/HBoxContainer/AnswerInput")
 submit_button = NodePath("Panel/MarginContainer/VBoxContainer/HBoxContainer/SubmitButton")
+time_label = NodePath("PanelContainer2/MarginContainer/TimeLabel")
+timer = NodePath("Timer")
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=313694280]
 self_modulate = Color(0.9372549, 0.9411765, 0.95686275, 1)
@@ -88,3 +90,35 @@ theme = ExtResource("2_c5ayr")
 theme_type_variation = &"main_menu_button"
 theme_override_font_sizes/font_size = 16
 text = "ATTACK"
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1521339173]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.0
+offset_top = 15.0
+offset_right = 68.0
+offset_bottom = 52.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("2_c5ayr")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2" unique_id=1930187840]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TimeLabel" type="Label" parent="PanelContainer2/MarginContainer" unique_id=1355656202]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+theme_override_font_sizes/font_size = 16
+text = "00:00"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=827513076]
+one_shot = true
