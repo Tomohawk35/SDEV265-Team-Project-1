@@ -65,7 +65,6 @@ stretch_mode = 5
 
 [node name="MenuContainer" type="CenterContainer" parent="." unique_id=1677983444]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -161,6 +160,7 @@ horizontal_alignment = 1
 
 [node name="SettingsContainer" type="VBoxContainer" parent="." unique_id=1802012767]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
