@@ -75,6 +75,10 @@ func _input(event: InputEvent) -> void:
 			return
 		var new_pos : Vector2i = current_position + Vector2i.RIGHT
 		attempt_move(new_pos)
+	# elif event.is_action_pressed("debug"):
+	# 	time_active = false
+	# 	GameManager.run_data.get_level_data().store_time(time_elapsed)
+	# 	GameManager.next_level()
 
 
 func attempt_move(new_pos: Vector2i) -> void:

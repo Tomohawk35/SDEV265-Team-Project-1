@@ -38,5 +38,5 @@ func get_level_data() -> LevelRunData:
 
 
 func next_level() -> void:
-	var next_level_idx : int = level_runs.size() + 1
+	var next_level_idx : int = level_runs.keys().back() + 1
 	level_runs[next_level_idx] = LevelRunData.new()
