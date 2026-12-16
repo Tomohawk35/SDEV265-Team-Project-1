@@ -1,0 +1,24 @@
+Date: December 14
+Time: 10:00 PM EST
+Recorder: Morgan Taylor
+
+Attendees: 
+Tyler Howard 
+Jalen Gillespie 
+Morgan Taylor
+Andrew Smith
+Alex Sampson
+
+Agenda: 
+Finish up Implementation plan and user documentation. 
+Discuss the future of the project and setting deadlines for the presentation. 
+Make sure everyone knows their expectations for the presentation, including slides, time taken, topic focus, etc. 
+
+General Updates:
+Several bugs were fixed regarding the game resetting, the timer, and some issues with pausing the game. 
+
+Action Items (Description / Assignee): 
+EVERYONE: Work on their individual parts for the presentation, update the project plan. 
+Programmers: modify map generator, fix bugs, implement leaderboard system. 
+Testers: report any bugs in the project. 
+Designers: Make sure presentation looks good and all parts are spliced together neatly. 
