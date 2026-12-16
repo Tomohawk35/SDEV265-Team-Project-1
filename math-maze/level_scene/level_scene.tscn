@@ -18,6 +18,32 @@
 [ext_resource type="AudioStream" uid="uid://ddq5l0qwranhl" path="res://assets/sfx/coffee_valen_bat/thunder.wav" id="9_jv1pw"]
 [ext_resource type="AudioStream" uid="uid://dmjjkh1syfg5l" path="res://assets/sfx/coffee_valen_bat/hurt.wav" id="10_2k7tb"]
 [ext_resource type="AudioStream" uid="uid://stmmwgq2v756" path="res://assets/sfx/coffee_valen_bat/monster_scream.wav" id="10_3beiv"]
+[ext_resource type="FontFile" uid="uid://chnfaw0nox8vf" path="res://assets/fonts/VT323-Regular.ttf" id="18_b0j5f"]
+[ext_resource type="Texture2D" uid="uid://bp2quq8cpo8ix" path="res://assets/art/greenlockeddoor.png" id="19_4uwne"]
+
+[sub_resource type="Theme" id="Theme_lg44n"]
+default_font = ExtResource("18_b0j5f")
+default_font_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yogg"]
+bg_color = Color(0.21960784, 0.13333334, 0.21960784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9529412, 0.6431373, 0.7882353, 1)
+shadow_color = Color(0.08627451, 0.047058824, 0.09411765, 1)
+shadow_size = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_4h5gh"]
+font_size = 24
+font_color = Color(0.9764706, 0.7254902, 0.84313726, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sksta"]
+color = Color(0.6784314, 0.41960785, 0.57254905, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
 
 [node name="LevelScene" type="Node2D" unique_id=1490699729 node_paths=PackedStringArray("tile_map_layer", "object_layer", "camera_2d")]
 y_sort_enabled = true
@@ -187,6 +213,125 @@ text = "LEVEL 10"
 horizontal_alignment = 1
 
 [node name="MathPopup" parent="CanvasLayer" unique_id=1756273575 instance=ExtResource("5_qno45")]
+visible = false
+
+[node name="LevelRecapPanel" type="PanelContainer" parent="CanvasLayer" unique_id=391702000]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(196, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -98.0
+offset_top = -118.0
+offset_right = 98.0
+offset_bottom = 118.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_lg44n")
+theme_override_styles/panel = SubResource("StyleBoxFlat_2yogg")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/LevelRecapPanel" unique_id=1783808667]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/LevelRecapPanel/MarginContainer" unique_id=48021232]
+custom_minimum_size = Vector2(0, 198)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer" unique_id=369096395]
+layout_mode = 2
+text = "LEVEL RECAP"
+label_settings = SubResource("LabelSettings_4h5gh")
+horizontal_alignment = 1
+
+[node name="Title Separator" type="HBoxContainer" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer" unique_id=1690391466]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Left Separator" type="HSeparator" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/Title Separator" unique_id=1599433340]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_sksta")
+
+[node name="Logo" type="TextureRect" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/Title Separator" unique_id=1888782059]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("19_4uwne")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Right Separator" type="HSeparator" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/Title Separator" unique_id=883466223]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_sksta")
+
+[node name="InfoContainer" type="VBoxContainer" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer" unique_id=407822462]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/InfoContainer" unique_id=1703438676]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/InfoContainer/HBoxContainer2" unique_id=2107217422]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Time"
+
+[node name="LevelTimeLabel" type="Label" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/InfoContainer/HBoxContainer2" unique_id=45987351]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "33.2 sec"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/InfoContainer" unique_id=2103069761]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/InfoContainer/HBoxContainer" unique_id=1370044655]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Score"
+
+[node name="LevelScoreLabel" type="Label" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/InfoContainer/HBoxContainer" unique_id=1951872407]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "1200"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/InfoContainer" unique_id=492973741]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/InfoContainer/HBoxContainer3" unique_id=675689931]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Total Score"
+
+[node name="TotalScoreLabel" type="Label" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer/InfoContainer/HBoxContainer3" unique_id=1570462802]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "3300"
+
+[node name="NextLevelButton" type="Button" parent="CanvasLayer/LevelRecapPanel/MarginContainer/VBoxContainer" unique_id=1279530281]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 2
+theme = ExtResource("6_7eacs")
+theme_type_variation = &"main_menu_button"
+text = "NEXT LEVEL"
 
 [node name="PauseMenu" parent="." unique_id=1466048603 instance=ExtResource("6_o4p60")]
 visible = false

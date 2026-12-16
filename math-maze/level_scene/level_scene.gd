@@ -36,14 +36,25 @@ var time_elapsed : float = 0.0
 @onready var level_label: Label = %LevelLabel
 @onready var time_label: Label = %TimeLabel
 
+@onready var level_recap_panel: PanelContainer = %LevelRecapPanel
+@onready var level_time_label: Label = %LevelTimeLabel
+@onready var level_score_label: Label = %LevelScoreLabel
+@onready var total_score_label: Label = %TotalScoreLabel
+@onready var next_level_button: Button = %NextLevelButton
+
+
 
 func _ready() -> void:
 	math_popup.hide()
+	level_recap_panel.hide()
 	math_popup.question_answered.connect(_on_question_answered)
 	GameManager.run_data.no_lives_left.connect(_on_no_lives_left)
 	#pause_menu.resume_game.connect(_on_resume_game)
 	level_label.text = "LEVEL " + str(level_idx)
 	time_active = true
+	next_level_button.mouse_entered.connect(AudioManager.button_hover_player.play)
+	next_level_button.pressed.connect(AudioManager.button_click_player.play)
+	next_level_button.pressed.connect(_on_next_level_button_pressed)
 
 
 func _process(delta: float) -> void:
@@ -120,12 +131,13 @@ func attempt_move(new_pos: Vector2i) -> void:
 		
 		MazeGenerator.TileType.EXIT:
 			if GameManager.run_data.get_level_data().has_key():
-				level_complete_player.play()
+				door_open_player.play()
 				GameManager.run_data.get_level_data().remove_key()
 				move_to(new_pos)
 				time_active = false
-				GameManager.run_data.get_level_data().store_time(time_elapsed)
-				level_complete_player.finished.connect(GameManager.next_level)
+				_show_level_recap()
+				#GameManager.run_data.get_level_data().store_time(time_elapsed)
+				#level_complete_player.finished.connect(GameManager.next_level)
 				#GameManager.next_level()
 			else:
 				door_locked_player.play()
@@ -227,3 +239,16 @@ func _on_no_lives_left() -> void:
 #func _on_resume_game() -> void:
 	#current_state = States.PLAYING
 	#pause_menu.hide()
+
+func _show_level_recap() -> void:
+	level_complete_player.play()
+	level_recap_panel.show()
+	level_time_label.text = "%.1f" % time_elapsed
+	level_score_label.text = str(GameManager.run_data.get_current_level_score())
+	total_score_label.text = str(GameManager.run_data.get_total_score())
+	GameManager.run_data.get_level_data().store_time(time_elapsed)
+	next_level_button.grab_focus.call_deferred()
+
+
+func _on_next_level_button_pressed() -> void:
+	GameManager.next_level()

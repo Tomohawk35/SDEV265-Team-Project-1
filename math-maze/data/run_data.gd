@@ -18,6 +18,7 @@ func _init() -> void:
 
 func remove_life() -> void:
 	lives -= 1
+	correct_streak = 0
 	life_lost.emit(lives)
 	if lives <= 0:
 		no_lives_left.emit()
@@ -40,6 +41,17 @@ func get_level_data() -> LevelRunData:
 
 func get_current_level() -> int:
 	return level_runs.keys().back()
+
+
+func get_current_level_score() -> int:
+	return level_runs.values().back().score
+
+
+func get_total_score() -> int: 
+	var total_score : int = 0
+	for level_data : LevelRunData in level_runs.values():
+		total_score += level_data.score
+	return total_score
 
 
 func next_level() -> void:
