@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://ceyam41utxxfv" path="res://assets/sfx/coffee_valen_bat/pause.wav" id="4_f0pwr"]
 [ext_resource type="AudioStream" uid="uid://bh2mdjeohxb3g" path="res://assets/sfx/coffee_valen_bat/menu_in.wav" id="5_5l778"]
 [ext_resource type="AudioStream" uid="uid://bdr1umea0sbnx" path="res://assets/sfx/coffee_valen_bat/menu_out.wav" id="6_f0pwr"]
+[ext_resource type="AudioStream" uid="uid://dl5hmjdraq3wb" path="res://assets/sfx/coffee_valen_bat/cancel.wav" id="7_f0pwr"]
 
 [node name="AudioManager" type="Node" unique_id=1508650375]
 process_mode = 3
@@ -34,5 +35,10 @@ bus = &"SFX"
 
 [node name="CloseMenuPlayer" type="AudioStreamPlayer" parent="." unique_id=819241243]
 stream = ExtResource("6_f0pwr")
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="ErrorPlayer" type="AudioStreamPlayer" parent="." unique_id=22208662]
+stream = ExtResource("7_f0pwr")
 max_polyphony = 4
 bus = &"SFX"

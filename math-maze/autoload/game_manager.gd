@@ -29,8 +29,12 @@ func load_json_dict(file_path: String) -> Dictionary:
 		return {}
 
 
-func new_game() -> void:
-	game_mode = GameModes.NORMAL
+func new_game(is_endless_mode: bool = false) -> void:
+	if is_endless_mode:
+		game_mode = GameModes.ENDLESS
+	else:
+		game_mode = GameModes.NORMAL
+	
 	run_data = RunData.new()
 	# run_data.level_runs[4] = LevelRunData.new()
 	_load_level()

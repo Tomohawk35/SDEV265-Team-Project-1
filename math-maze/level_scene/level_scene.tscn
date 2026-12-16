@@ -15,6 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://cf7kicc6qrmgb" path="res://entities/ui/score_overlay.tscn" id="6_ftmae"]
 [ext_resource type="PackedScene" uid="uid://ciojls3dx6a4u" path="res://entities/ui/pause_menu.tscn" id="6_o4p60"]
 [ext_resource type="AudioStream" uid="uid://dnn180qi3ptkt" path="res://assets/sfx/coffee_valen_bat/powerup.wav" id="7_3beiv"]
+[ext_resource type="AudioStream" uid="uid://ddq5l0qwranhl" path="res://assets/sfx/coffee_valen_bat/thunder.wav" id="9_jv1pw"]
+[ext_resource type="AudioStream" uid="uid://dmjjkh1syfg5l" path="res://assets/sfx/coffee_valen_bat/hurt.wav" id="10_2k7tb"]
+[ext_resource type="AudioStream" uid="uid://stmmwgq2v756" path="res://assets/sfx/coffee_valen_bat/monster_scream.wav" id="10_3beiv"]
 
 [node name="LevelScene" type="Node2D" unique_id=1490699729 node_paths=PackedStringArray("tile_map_layer", "object_layer", "camera_2d")]
 y_sort_enabled = true
@@ -69,6 +72,28 @@ bus = &"SFX"
 unique_name_in_owner = true
 process_mode = 3
 stream = ExtResource("3_o4p60")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="MonsterDestroyedPlayer" type="AudioStreamPlayer" parent="." unique_id=897060694]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("9_jv1pw")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="MonsterEncounterPlayer" type="AudioStreamPlayer" parent="." unique_id=798840411]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("10_3beiv")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="DamageTakenPlayer" type="AudioStreamPlayer" parent="." unique_id=1937727413]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("10_2k7tb")
+volume_db = 2.0
 max_polyphony = 2
 bus = &"SFX"
 

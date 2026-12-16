@@ -6,9 +6,14 @@ signal question_answered(is_correct: bool)
 const DEFAULT_TEXT_COLOR : Color = Color(0.976, 0.827, 0.902)
 const CRITICAL_COLOR : Color = Color.RED
 
+
 @export var question_label: Label
+@export var answer_container: HBoxContainer
 @export var answer_input: LineEdit
 @export var submit_button: Button
+@export var results_container: HBoxContainer
+@export var results_label: LineEdit
+@export var continue_button: Button
 @export var time_label: Label
 @export var timer: Timer
 
@@ -45,6 +50,11 @@ func _process(_delta: float) -> void:
 	time_label.text = "%.2f" % timer.time_left
 	var weight_value : float = (timer.wait_time - timer.time_left) / timer.wait_time
 	time_label.modulate.lerp(Color.RED, weight_value )
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("escape"):
+		get_viewport().set_input_as_handled()
 
 
 # Adjusted the auto focus when the popup becomes visible
@@ -350,7 +360,15 @@ func generate_endless_problem(level: int) -> void:
 
 func open() -> void:
 	show()
-	var duration : float = 10.0
+	answer_container.show()
+	results_container.hide()
+	
+	var duration : float
+	if GameManager.game_mode == GameManager.GameModes.NORMAL:
+		duration = float(GameManager.run_data.get_current_level()) / 2 + 9.0
+	elif GameManager.game_mode == GameManager.GameModes.ENDLESS:
+		duration = 10.0
+	
 	timer.start(duration)
 	time_label.text = str(duration)
 	time_label.add_theme_color_override("font_color", DEFAULT_TEXT_COLOR)
@@ -362,13 +380,38 @@ func open() -> void:
 
 func _on_submit():
 	if answer_input.text.strip_edges() == "":
+		AudioManager.error_player.play()
 		return
 	timer.stop()
 	var player_answer : int = int(answer_input.text)
+	_display_results(player_answer)
+	#if player_answer == correct_answer:
+		#answer_correct_player.play()
+		#question_answered.emit(true)
+	#else:
+		#answer_incorrect_player.play()
+		#question_answered.emit(false)
+	#hide()
+
+
+func _display_results(player_answer: int) -> void:
+	answer_container.hide()
+	results_container.show()
 	if player_answer == correct_answer:
 		answer_correct_player.play()
-		question_answered.emit(true)
+		results_label.text = "Correct! The answer is %s" % correct_answer
+		continue_button.pressed.connect(_on_continue_button_pressed.bind(true))
+		#question_answered.emit(true)
 	else:
 		answer_incorrect_player.play()
-		question_answered.emit(false)
+		results_label.text = "Incorrect! The answer is %s" % correct_answer
+		continue_button.pressed.connect(_on_continue_button_pressed.bind(false))
+	continue_button.grab_focus.call_deferred()
+		#question_answered.emit(false)
+
+
+func _on_continue_button_pressed(is_correct: bool) -> void:
+	question_answered.emit(is_correct)
+	if continue_button.pressed.is_connected(_on_continue_button_pressed):
+		continue_button.pressed.disconnect(_on_continue_button_pressed)
 	hide()

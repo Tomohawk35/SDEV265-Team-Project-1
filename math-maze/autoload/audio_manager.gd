@@ -16,6 +16,8 @@ var sfx_volume : float = 100.0
 @onready var button_click_player: AudioStreamPlayer = $ButtonClickPlayer
 @onready var open_menu_player: AudioStreamPlayer = $OpenMenuPlayer
 @onready var close_menu_player: AudioStreamPlayer = $CloseMenuPlayer
+@onready var error_player: AudioStreamPlayer = $ErrorPlayer
+
 
 func _ready() -> void:
 	load_settings()

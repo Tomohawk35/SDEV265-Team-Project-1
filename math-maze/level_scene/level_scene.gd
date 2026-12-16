@@ -25,6 +25,8 @@ var time_elapsed : float = 0.0
 @onready var wall_bump_player: AudioStreamPlayer = %WallBumpPlayer
 @onready var level_complete_player: AudioStreamPlayer = %LevelCompletePlayer
 @onready var game_over_player: AudioStreamPlayer = %GameOverPlayer
+@onready var monster_destroyed_player: AudioStreamPlayer = %MonsterDestroyedPlayer
+@onready var damage_taken_player: AudioStreamPlayer = %DamageTakenPlayer
 
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var math_popup: MathPopup = $CanvasLayer/MathPopup
@@ -204,11 +206,13 @@ func initialize_level(_level_idx: int) -> void:
 func _on_question_answered(is_correct: bool) -> void:
 	if is_correct:
 		#AudioManager.popup_open_player.play()
+		monster_destroyed_player.play()
 		GameManager.run_data.add_score()
 		layout_data[target_position.y][target_position.x] = MazeGenerator.TileType.FLOOR
 		move_to(target_position)
 	else:
 		#AudioManager.error_player.play()
+		damage_taken_player.play()
 		GameManager.run_data.remove_life()
 	
 	time_active = true

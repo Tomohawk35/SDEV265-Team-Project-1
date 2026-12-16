@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://6jja8xvb83eb" path="res://door/math_popup.gd" id="1_5qtx2"]
 [ext_resource type="Theme" uid="uid://d3r512v2opsno" path="res://data/game_ui_theme.tres" id="2_c5ayr"]
-[ext_resource type="AudioStream" uid="uid://stmmwgq2v756" path="res://assets/sfx/coffee_valen_bat/monster_scream.wav" id="2_svnyo"]
+[ext_resource type="AudioStream" uid="uid://hi8b55lpug7r" path="res://assets/sfx/coffee_valen_bat/digital_alarm.wav" id="2_svnyo"]
 [ext_resource type="AudioStream" uid="uid://cs7wiogmnvxoo" path="res://assets/sfx/coffee_valen_bat/confirm.wav" id="3_ayb86"]
 [ext_resource type="AudioStream" uid="uid://bouea1v7tdpib" path="res://assets/sfx/coffee_valen_bat/explosion.wav" id="4_hgvv8"]
 
@@ -18,7 +18,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="MathPopup" type="Control" unique_id=1756273575 node_paths=PackedStringArray("question_label", "answer_input", "submit_button", "time_label", "timer")]
+[node name="MathPopup" type="Control" unique_id=1756273575 node_paths=PackedStringArray("question_label", "answer_container", "answer_input", "submit_button", "results_container", "results_label", "continue_button", "time_label", "timer")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -27,9 +27,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5qtx2")
-question_label = NodePath("Panel/MarginContainer/VBoxContainer/QuestionLabel")
-answer_input = NodePath("Panel/MarginContainer/VBoxContainer/HBoxContainer/AnswerInput")
-submit_button = NodePath("Panel/MarginContainer/VBoxContainer/HBoxContainer/SubmitButton")
+question_label = NodePath("QuestionPanel/MarginContainer/VBoxContainer/QuestionLabel")
+answer_container = NodePath("QuestionPanel/MarginContainer/VBoxContainer/AnswerContainer")
+answer_input = NodePath("QuestionPanel/MarginContainer/VBoxContainer/AnswerContainer/AnswerInput")
+submit_button = NodePath("QuestionPanel/MarginContainer/VBoxContainer/AnswerContainer/SubmitButton")
+results_container = NodePath("QuestionPanel/MarginContainer/VBoxContainer/ResultsContainer")
+results_label = NodePath("QuestionPanel/MarginContainer/VBoxContainer/ResultsContainer/ResultsLabel")
+continue_button = NodePath("QuestionPanel/MarginContainer/VBoxContainer/ResultsContainer/ContinueButton")
 time_label = NodePath("PanelContainer2/MarginContainer/TimeLabel")
 timer = NodePath("Timer")
 
@@ -57,7 +61,8 @@ stream = ExtResource("4_hgvv8")
 max_polyphony = 2
 bus = &"SFX"
 
-[node name="Panel" type="PanelContainer" parent="." unique_id=313694280]
+[node name="QuestionPanel" type="PanelContainer" parent="." unique_id=313694280]
+unique_name_in_owner = true
 self_modulate = Color(0.9372549, 0.9411765, 0.95686275, 1)
 layout_mode = 1
 anchors_preset = 8
@@ -73,19 +78,20 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_w2vg3")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=640586106]
+[node name="MarginContainer" type="MarginContainer" parent="QuestionPanel" unique_id=640586106]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1711653246]
+[node name="VBoxContainer" type="VBoxContainer" parent="QuestionPanel/MarginContainer" unique_id=1711653246]
 layout_mode = 2
 alignment = 1
 
-[node name="QuestionLabel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=2092446970]
+[node name="QuestionLabel" type="Label" parent="QuestionPanel/MarginContainer/VBoxContainer" unique_id=2092446970]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(313, 91)
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_c5ayr")
@@ -94,12 +100,13 @@ theme_override_font_sizes/font_size = 28
 text = "Question text."
 autowrap_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=733983483]
+[node name="AnswerContainer" type="HBoxContainer" parent="QuestionPanel/MarginContainer/VBoxContainer" unique_id=733983483]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="AnswerInput" type="LineEdit" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=257540069]
+[node name="AnswerInput" type="LineEdit" parent="QuestionPanel/MarginContainer/VBoxContainer/AnswerContainer" unique_id=257540069]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -109,7 +116,7 @@ theme_override_colors/caret_color = Color(0.9764706, 0.827451, 0.9019608, 1)
 placeholder_text = "Enter answer"
 caret_blink = true
 
-[node name="SubmitButton" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1517376961]
+[node name="SubmitButton" type="Button" parent="QuestionPanel/MarginContainer/VBoxContainer/AnswerContainer" unique_id=1517376961]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
@@ -117,6 +124,31 @@ theme = ExtResource("2_c5ayr")
 theme_type_variation = &"main_menu_button"
 theme_override_font_sizes/font_size = 16
 text = "ATTACK"
+
+[node name="ResultsContainer" type="HBoxContainer" parent="QuestionPanel/MarginContainer/VBoxContainer" unique_id=214720876]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ResultsLabel" type="LineEdit" parent="QuestionPanel/MarginContainer/VBoxContainer/ResultsContainer" unique_id=1310166948]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+theme_override_colors/font_selected_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+theme_override_colors/caret_color = Color(0.9764706, 0.827451, 0.9019608, 1)
+editable = false
+caret_blink = true
+
+[node name="ContinueButton" type="Button" parent="QuestionPanel/MarginContainer/VBoxContainer/ResultsContainer" unique_id=2041638071]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+theme = ExtResource("2_c5ayr")
+theme_type_variation = &"main_menu_button"
+theme_override_font_sizes/font_size = 16
+text = "CONTINUE"
 
 [node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1521339173]
 layout_mode = 1

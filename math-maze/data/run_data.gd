@@ -31,10 +31,15 @@ func add_score() -> void:
 	level_runs.values().back().add_score(points)
 	correct_streak += 1
 
+
 func get_level_data() -> LevelRunData:
 	if level_runs.is_empty():
 		return null
 	return level_runs.values().back()
+
+
+func get_current_level() -> int:
+	return level_runs.keys().back()
 
 
 func next_level() -> void:

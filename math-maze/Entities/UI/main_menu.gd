@@ -1,13 +1,18 @@
 extends Control
 
 
+@onready var menu_container: CenterContainer = %MenuContainer
+@onready var main_button_container: VBoxContainer = %MainButtonContainer
 @onready var new_game_button: Button = %NewGameButton
 @onready var high_score_button: Button = %HighScoreButton
 @onready var credits_button: Button = %CreditsButton
 @onready var settings_button: Button = %SettingsButton
 @onready var quit_button: Button = %QuitButton
 
-@onready var menu_container: CenterContainer = %MenuContainer
+@onready var game_mode_button_container: VBoxContainer = %GameModeButtonContainer
+@onready var normal_mode_button: Button = %NormalModeButton
+@onready var endless_mode_button: Button = %EndlessModeButton
+@onready var mode_back_button: Button = %ModeBackButton
 
 @onready var settings_container: VBoxContainer = %SettingsContainer
 @onready var master_slider: HSlider = %MasterSlider
@@ -22,11 +27,13 @@ extends Control
 @onready var credits_back_button: Button = %CreditsBackButton
 @onready var footer: Label = %Footer
 
+
 func _ready() -> void:
 	footer.text = "VERSION " + str(ProjectSettings.get_setting("application/config/version"))
 	menu_container.show()
 	settings_container.hide()
 	credits_container.hide()
+	game_mode_button_container.hide()
 	
 	var master_value : float = AudioManager.get_master_volume()
 	master_value_label.text = str(master_value)
@@ -45,6 +52,9 @@ func _ready() -> void:
 	credits_button.mouse_entered.connect(_on_button_hover)
 	settings_button.mouse_entered.connect(_on_button_hover)
 	quit_button.mouse_entered.connect(_on_button_hover)
+	normal_mode_button.mouse_entered.connect(_on_button_hover)
+	endless_mode_button.mouse_entered.connect(_on_button_hover)
+	mode_back_button.mouse_entered.connect(_on_button_hover)
 	settings_back_button.mouse_entered.connect(_on_button_hover)
 	bgm_slider.mouse_entered.connect(_on_button_hover)
 	sfx_slider.mouse_entered.connect(_on_button_hover)
@@ -55,6 +65,9 @@ func _ready() -> void:
 	credits_button.pressed.connect(_on_button_click)
 	settings_button.pressed.connect(_on_button_click)
 	quit_button.pressed.connect(_on_button_click)
+	normal_mode_button.pressed.connect(_on_button_click)
+	endless_mode_button.pressed.connect(_on_button_click)
+	mode_back_button.pressed.connect(_on_button_click)
 	bgm_slider.drag_started.connect(_on_button_click)
 	sfx_slider.drag_started.connect(_on_button_click)
 	master_slider.drag_started.connect(_on_button_click)
@@ -66,6 +79,10 @@ func _ready() -> void:
 	settings_button.pressed.connect(_on_settings_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 	
+	normal_mode_button.pressed.connect(_on_normal_mode_button_pressed)
+	endless_mode_button.pressed.connect(_on_endless_mode_button_pressed)
+	mode_back_button.pressed.connect(_on_mode_back_button_pressed)
+	
 	settings_back_button.pressed.connect(_on_settings_back_button_pressed)
 	bgm_slider.value_changed.connect(_on_bgm_slider_value_changed)
 	sfx_slider.value_changed.connect(_on_sfx_slider_value_changed)
@@ -75,7 +92,8 @@ func _ready() -> void:
 
 
 func _on_new_game_pressed() -> void:
-	GameManager.new_game()
+	main_button_container.hide()
+	game_mode_button_container.show()
 
 
 func _on_high_score_pressed() -> void:
@@ -97,6 +115,19 @@ func _on_settings_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_normal_mode_button_pressed() -> void:
+	GameManager.new_game()
+
+
+func _on_endless_mode_button_pressed() -> void:
+	GameManager.new_game(true)
+
+
+func _on_mode_back_button_pressed() -> void:
+	game_mode_button_container.hide()
+	main_button_container.show()
 
 
 func _on_settings_back_button_pressed() -> void:
