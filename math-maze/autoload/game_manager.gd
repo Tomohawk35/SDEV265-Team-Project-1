@@ -58,17 +58,14 @@ func _load_level() -> void:
 
 
 func _game_completed() -> void:
-	# TODO: Save data 
-	run_data = null
 	return_to_main_menu()
 
 
 func game_over() -> void:
-	# TODO: Store run data
-	run_data = null
-	get_tree().change_scene_to_packed(MAIN_MENU)
+	return_to_main_menu()
 
 
 func return_to_main_menu() -> void:
+	# TODO : Store Results
 	run_data = null
 	get_tree().change_scene_to_packed(MAIN_MENU)

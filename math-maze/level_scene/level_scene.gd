@@ -31,7 +31,7 @@ func _ready() -> void:
 	math_popup.hide()
 	math_popup.question_answered.connect(_on_question_answered)
 	GameManager.run_data.no_lives_left.connect(_on_no_lives_left)
-	pause_menu.resume_game.connect(_on_resume_game)
+	#pause_menu.resume_game.connect(_on_resume_game)
 	level_label.text = "LEVEL " + str(level_idx)
 	time_active = true
 
@@ -45,36 +45,40 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("escape"):
-		if current_state == States.PAUSE:
-			AudioManager.popup_close_player.play()
-			pause_menu.hide()
-			time_active = true
-		else:
-			AudioManager.cancel_2_player.play()
-			time_active = false
-			pause_menu.show()
+	# if event.is_action_pressed("escape"):
+	# 	if current_state == States.PAUSE:
+	# 		AudioManager.popup_close_player.play()
+	# 		pause_menu.hide()
+	# 		time_active = true
+	# 	else:
+	# 		AudioManager.cancel_2_player.play()
+	# 		time_active = false
+	# 		pause_menu.show()
 	
-	elif event.is_action_pressed("down"):
+	if event.is_action_pressed("down"):
 		if current_state != States.PLAYING:
 			return
 		var new_pos : Vector2i = current_position + Vector2i.DOWN
 		attempt_move(new_pos)
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("up"):
 		if current_state != States.PLAYING:
 			return
 		var new_pos : Vector2i = current_position + Vector2i.UP
 		attempt_move(new_pos)
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("left"):
 		if current_state != States.PLAYING:
 			return
 		var new_pos : Vector2i = current_position + Vector2i.LEFT
 		attempt_move(new_pos)
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("right"):
 		if current_state != States.PLAYING:
 			return
 		var new_pos : Vector2i = current_position + Vector2i.RIGHT
 		attempt_move(new_pos)
+		get_viewport().set_input_as_handled()
 	# elif event.is_action_pressed("debug"):
 	# 	time_active = false
 	# 	GameManager.run_data.get_level_data().store_time(time_elapsed)

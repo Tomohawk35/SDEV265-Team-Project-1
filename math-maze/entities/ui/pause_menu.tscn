@@ -33,6 +33,20 @@ thickness = 2
 font_size = 12
 font_color = Color(0.7921569, 0.5686275, 0.69803923, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_cjgqd"]
+line_spacing = 6.0
+font = ExtResource("2_srl3b")
+font_size = 32
+font_color = Color(0.9529412, 0.6431373, 0.7882353, 1)
+shadow_color = Color(0.0627451, 0.043137256, 0.07450981, 1)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_efhpi"]
+color = Color(0.6784314, 0.41960785, 0.57254905, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 2
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=1466048603]
 process_mode = 3
 layer = 10
@@ -66,46 +80,47 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1371286462]
+[node name="PauseMenuContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1371286462]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1363199118]
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer" unique_id=1363199118]
 layout_mode = 2
 text = "PAUSED"
 label_settings = SubResource("LabelSettings_im0yt")
 horizontal_alignment = 1
 
-[node name="Title Separator" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=500256810]
+[node name="Title Separator" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer" unique_id=500256810]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Left Separator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Title Separator" unique_id=1408475467]
+[node name="Left Separator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer/Title Separator" unique_id=1408475467]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/separator = SubResource("StyleBoxLine_18rt8")
 
-[node name="Logo" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Title Separator" unique_id=1106247977]
+[node name="Logo" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer/Title Separator" unique_id=1106247977]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("3_6m0ae")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Right Separator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Title Separator" unique_id=73265268]
+[node name="Right Separator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer/Title Separator" unique_id=73265268]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/separator = SubResource("StyleBoxLine_18rt8")
 
-[node name="ButtonContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1963254532]
+[node name="ButtonContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer" unique_id=1963254532]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="ResumeButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=339174900]
+[node name="ResumeButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer/ButtonContainer" unique_id=339174900]
 unique_name_in_owner = true
 process_mode = 3
 layout_mode = 2
@@ -113,7 +128,7 @@ theme = ExtResource("4_3e3td")
 theme_type_variation = &"main_menu_button"
 text = "RESUME"
 
-[node name="SettingsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=409638705]
+[node name="SettingsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer/ButtonContainer" unique_id=409638705]
 unique_name_in_owner = true
 process_mode = 3
 layout_mode = 2
@@ -121,15 +136,15 @@ theme = ExtResource("4_3e3td")
 theme_type_variation = &"main_menu_button"
 text = "SETTINGS"
 
-[node name="NewGameButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=1303872421]
+[node name="MainMenuButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer/ButtonContainer" unique_id=1303872421]
 unique_name_in_owner = true
 process_mode = 3
 layout_mode = 2
 theme = ExtResource("4_3e3td")
 theme_type_variation = &"main_menu_button"
-text = "NEW GAME"
+text = "RETURN TO MAIN MENU"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonContainer" unique_id=281105641]
+[node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer/ButtonContainer" unique_id=281105641]
 unique_name_in_owner = true
 process_mode = 3
 layout_mode = 2
@@ -137,8 +152,97 @@ theme = ExtResource("4_3e3td")
 theme_type_variation = &"main_menu_button"
 text = "QUIT GAME"
 
-[node name="Footer" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=661948718]
+[node name="Footer" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/PauseMenuContainer" unique_id=661948718]
 layout_mode = 2
 text = "ESC TO RESUME"
 label_settings = SubResource("LabelSettings_ld3df")
 horizontal_alignment = 1
+
+[node name="SettingsContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=792940007]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer" unique_id=606641723]
+layout_mode = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_cjgqd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer" unique_id=1083582838]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_efhpi")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer" unique_id=50265915]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer/HBoxContainer3" unique_id=350778868]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer/HBoxContainer3" unique_id=527401374]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 0)
+layout_mode = 2
+value = 100.0
+
+[node name="MasterValueLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer/HBoxContainer3" unique_id=539773778]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "100"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer" unique_id=889141981]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer/HBoxContainer" unique_id=48669688]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Music"
+
+[node name="BGMSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer/HBoxContainer" unique_id=1124268228]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 0)
+layout_mode = 2
+
+[node name="BGMValueLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer/HBoxContainer" unique_id=1914440154]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "100"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer" unique_id=85613267]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer/HBoxContainer2" unique_id=2115881646]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer/HBoxContainer2" unique_id=1915623426]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(102, 0)
+layout_mode = 2
+
+[node name="SFXValueLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer/HBoxContainer2" unique_id=246832913]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "100"
+
+[node name="SettingsBackButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/SettingsContainer" unique_id=1522306926]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_3e3td")
+theme_type_variation = &"main_menu_button"
+text = "Back"

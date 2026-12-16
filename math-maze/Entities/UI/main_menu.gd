@@ -69,15 +69,18 @@ func _ready() -> void:
 
 
 func _on_new_game_pressed() -> void:
+	AudioManager.select_player.play()
 	GameManager.new_game()
 
 
 func _on_high_score_pressed() -> void:
 	# TODO: Add high scores
+	AudioManager.select_player.play()
 	print("High Scores selected")
 
 
 func _on_credits_pressed() -> void:
+	#AudioManager.select_player.play()
 	AudioManager.popup_open_player.play()
 	menu_container.hide()
 	credits_container.show()
@@ -90,6 +93,7 @@ func _on_settings_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
+	AudioManager.select_player.play()
 	get_tree().quit()
 
 

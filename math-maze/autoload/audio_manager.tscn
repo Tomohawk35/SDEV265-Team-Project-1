@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://4llfyqps3koq" path="res://assets/sfx/select_jdsherbert.wav" id="8_4ofsv"]
 
 [node name="AudioManager" type="Node" unique_id=1508650375]
+process_mode = 3
 script = ExtResource("1_kipf1")
 
 [node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=763650068]
