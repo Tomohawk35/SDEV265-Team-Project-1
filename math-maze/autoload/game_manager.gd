@@ -32,7 +32,7 @@ func load_json_dict(file_path: String) -> Dictionary:
 func new_game() -> void:
 	game_mode = GameModes.NORMAL
 	run_data = RunData.new()
-	# run_data.level_runs[9] = LevelRunData.new()
+	run_data.level_runs[4] = LevelRunData.new()
 	_load_level()
 
 
