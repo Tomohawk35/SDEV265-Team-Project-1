@@ -50,9 +50,15 @@ func _ready() -> void:
 	sfx_slider.mouse_entered.connect(_on_button_hover)
 	master_slider.mouse_entered.connect(_on_button_hover)
 	
+	new_game_button.pressed.connect(_on_button_click)
+	high_score_button.pressed.connect(_on_button_click)
+	credits_button.pressed.connect(_on_button_click)
+	settings_button.pressed.connect(_on_button_click)
+	quit_button.pressed.connect(_on_button_click)
 	bgm_slider.drag_started.connect(_on_button_click)
 	sfx_slider.drag_started.connect(_on_button_click)
 	master_slider.drag_started.connect(_on_button_click)
+	settings_back_button.pressed.connect(_on_button_click)
 	
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	high_score_button.pressed.connect(_on_high_score_pressed)
@@ -69,43 +75,39 @@ func _ready() -> void:
 
 
 func _on_new_game_pressed() -> void:
-	AudioManager.select_player.play()
 	GameManager.new_game()
 
 
 func _on_high_score_pressed() -> void:
 	# TODO: Add high scores
-	AudioManager.select_player.play()
 	print("High Scores selected")
 
 
 func _on_credits_pressed() -> void:
-	#AudioManager.select_player.play()
-	AudioManager.popup_open_player.play()
+	AudioManager.open_menu_player.play()
 	menu_container.hide()
 	credits_container.show()
 
 
 func _on_settings_pressed() -> void:
-	AudioManager.popup_open_player.play()
+	AudioManager.open_menu_player.play()
 	menu_container.hide()
 	settings_container.show()
 
 
 func _on_quit_pressed() -> void:
-	AudioManager.select_player.play()
 	get_tree().quit()
 
 
 func _on_settings_back_button_pressed() -> void:
-	AudioManager.popup_close_player.play()
+	AudioManager.close_menu_player.play()
 	AudioManager.save_settings()
 	settings_container.hide()
 	menu_container.show()
 
 
 func _on_credits_back_button_pressed() -> void:
-	AudioManager.popup_close_player.play()
+	AudioManager.close_menu_player.play()
 	credits_container.hide()
 	menu_container.show()
 
@@ -125,15 +127,15 @@ func _on_sfx_slider_value_changed(value: float) -> void:
 	sfx_value_label.text = str(value)
 
 
-func percent_to_db(value: float) -> float:
-	if value <= 0:
-		return -80.0
-	return linear_to_db(value / 100.0)
+#func percent_to_db(value: float) -> float:
+	#if value <= 0:
+		#return -80.0
+	#return linear_to_db(value / 100.0)
 
 
 func _on_button_hover() -> void:
-	AudioManager.cancel_1_player.play()
+	AudioManager.button_hover_player.play()
 
 
 func _on_button_click() -> void:
-	AudioManager.select_player.play()
+	AudioManager.button_click_player.play()

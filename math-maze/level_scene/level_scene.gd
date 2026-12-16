@@ -18,6 +18,14 @@ var current_state : States = States.PLAYING
 var time_active : bool = false
 var time_elapsed : float = 0.0
 
+@onready var steps_player: AudioStreamPlayer = %StepsPlayer
+@onready var key_pickup_player: AudioStreamPlayer = %KeyPickupPlayer
+@onready var door_open_player: AudioStreamPlayer = %DoorOpenPlayer
+@onready var door_locked_player: AudioStreamPlayer = %DoorLockedPlayer
+@onready var wall_bump_player: AudioStreamPlayer = %WallBumpPlayer
+@onready var level_complete_player: AudioStreamPlayer = %LevelCompletePlayer
+@onready var game_over_player: AudioStreamPlayer = %GameOverPlayer
+
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var math_popup: MathPopup = $CanvasLayer/MathPopup
 @onready var lives_overlay: PanelContainer = %LivesOverlay
@@ -45,16 +53,6 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	# if event.is_action_pressed("escape"):
-	# 	if current_state == States.PAUSE:
-	# 		AudioManager.popup_close_player.play()
-	# 		pause_menu.hide()
-	# 		time_active = true
-	# 	else:
-	# 		AudioManager.cancel_2_player.play()
-	# 		time_active = false
-	# 		pause_menu.show()
-	
 	if event.is_action_pressed("down"):
 		if current_state != States.PLAYING:
 			return
@@ -96,15 +94,14 @@ func attempt_move(new_pos: Vector2i) -> void:
 	var cell_type : MazeGenerator.TileType = layout_data[new_pos.y][new_pos.x]
 	match cell_type:
 		MazeGenerator.TileType.WALL:
-			AudioManager.error_player.play()
-			#print("Cannot move")
+			wall_bump_player.play()
 			return
 		
 		MazeGenerator.TileType.FLOOR:
 			move_to(new_pos)
 		
 		MazeGenerator.TileType.KEY:
-			AudioManager.select_player.play()
+			key_pickup_player.play()
 			GameManager.run_data.get_level_data().add_key()
 			layout_data[new_pos.y][new_pos.x] = MazeGenerator.TileType.FLOOR
 			move_to(new_pos)
@@ -112,23 +109,24 @@ func attempt_move(new_pos: Vector2i) -> void:
 		
 		MazeGenerator.TileType.DOOR:
 			if GameManager.run_data.get_level_data().has_key():
-				AudioManager.popup_open_player.play()
+				door_open_player.play()
 				GameManager.run_data.get_level_data().remove_key()
 				layout_data[new_pos.y][new_pos.x] = MazeGenerator.TileType.FLOOR
 				move_to(new_pos)
 			else:
-				AudioManager.error_player.play()
+				door_locked_player.play()
 		
 		MazeGenerator.TileType.EXIT:
 			if GameManager.run_data.get_level_data().has_key():
-				AudioManager.popup_open_player.play()
+				level_complete_player.play()
 				GameManager.run_data.get_level_data().remove_key()
 				move_to(new_pos)
 				time_active = false
 				GameManager.run_data.get_level_data().store_time(time_elapsed)
-				GameManager.next_level()
+				level_complete_player.finished.connect(GameManager.next_level)
+				#GameManager.next_level()
 			else:
-				AudioManager.error_player.play()
+				door_locked_player.play()
 		
 		MazeGenerator.TileType.MONSTER:
 			current_state = States.QUESTION
@@ -141,6 +139,7 @@ func attempt_move(new_pos: Vector2i) -> void:
 
 
 func move_to(new_pos: Vector2i) -> void:
+	steps_player.play()
 	object_layer.erase_cell(current_position)
 	object_layer.set_cell(new_pos, 0, Vector2i(0, 0), 1)
 	current_position = new_pos
@@ -204,12 +203,12 @@ func initialize_level(_level_idx: int) -> void:
 
 func _on_question_answered(is_correct: bool) -> void:
 	if is_correct:
-		AudioManager.popup_open_player.play()
+		#AudioManager.popup_open_player.play()
 		GameManager.run_data.add_score()
 		layout_data[target_position.y][target_position.x] = MazeGenerator.TileType.FLOOR
 		move_to(target_position)
 	else:
-		AudioManager.error_player.play()
+		#AudioManager.error_player.play()
 		GameManager.run_data.remove_life()
 	
 	time_active = true
@@ -217,10 +216,10 @@ func _on_question_answered(is_correct: bool) -> void:
 
 
 func _on_no_lives_left() -> void:
-	AudioManager.error_player.play()
-	GameManager.game_over()
+	game_over_player.play()
+	game_over_player.finished.connect(GameManager.game_over)
 
 
-func _on_resume_game() -> void:
-	current_state = States.PLAYING
-	pause_menu.hide()
+#func _on_resume_game() -> void:
+	#current_state = States.PLAYING
+	#pause_menu.hide()

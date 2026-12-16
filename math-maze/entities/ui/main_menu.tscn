@@ -306,7 +306,10 @@ Artwork: Morgan Tayler, Andrew Smith
 
 Testers: Jalen Gillespie
 
-Sounds by JDSherbert – https://jdsherbert.itch.io"
+Sounds by: 
+ - JDSherbert – https://jdsherbert.itch.io
+ - Coffee 'Valen' Bat – https://coffeevalenbat.itch.io/sweet-sounds-sfx-pack
+"
 autowrap_mode = 2
 
 [node name="CreditsBackButton" type="Button" parent="CreditsContainer" unique_id=333020937]

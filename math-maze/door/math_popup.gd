@@ -6,30 +6,23 @@ signal question_answered(is_correct: bool)
 const DEFAULT_TEXT_COLOR : Color = Color(0.976, 0.827, 0.902)
 const CRITICAL_COLOR : Color = Color.RED
 
-var correct_answer : int = 0
-#var enemy_ref
-var tween : Tween
-
-# Change this later when you hook it into level selection
-var is_endless : bool = false
-var difficulty_level : int = 1
-
 @export var question_label: Label
 @export var answer_input: LineEdit
 @export var submit_button: Button
 @export var time_label: Label
 @export var timer: Timer
 
+var correct_answer : int = 0
+var tween : Tween
 
-#func adjust_question_font():
-	#var length = question_label.text.length()
-#
-	#if length < 15:
-		#question_label.add_theme_font_size_override("font_size", 36)
-	#elif length < 25:
-		#question_label.add_theme_font_size_override("font_size", 28)
-	#else:
-		#question_label.add_theme_font_size_override("font_size", 22)
+# Change this later when you hook it into level selection
+var is_endless : bool = false
+var difficulty_level : int = 1
+
+@onready var question_timeout_player: AudioStreamPlayer = %QuestionTimeoutPlayer
+@onready var answer_correct_player: AudioStreamPlayer = %AnswerCorrectPlayer
+@onready var answer_incorrect_player: AudioStreamPlayer = %AnswerIncorrectPlayer
+
 
 func _ready() -> void: # Removed call to 
 	submit_button.pressed.connect(_on_submit)
@@ -62,6 +55,7 @@ func _on_visibility_changed() -> void:
 
 
 func _on_timer_timeout() -> void:
+	question_timeout_player.play()
 	question_answered.emit(false)
 	hide()
 
@@ -350,7 +344,6 @@ func generate_endless_problem(level: int) -> void:
 			else:
 				question_label.text = "What is %d × %d + %d - %d × %d?" % [num1, num2, num3, num4, num5]
 
-	#adjust_question_font()
 	open()
 	answer_input.grab_focus.call_deferred()
 
@@ -365,8 +358,6 @@ func open() -> void:
 		tween.kill()
 	tween = create_tween()
 	tween.tween_property(time_label, "theme_override_colors/font_color", CRITICAL_COLOR, duration)
-	
-	#time_label.add_theme_color_override("font_color", CRITICAL_COLOR)
 
 
 func _on_submit():
@@ -375,7 +366,9 @@ func _on_submit():
 	timer.stop()
 	var player_answer : int = int(answer_input.text)
 	if player_answer == correct_answer:
+		answer_correct_player.play()
 		question_answered.emit(true)
 	else:
+		answer_incorrect_player.play()
 		question_answered.emit(false)
 	hide()

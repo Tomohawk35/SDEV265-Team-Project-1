@@ -75,14 +75,14 @@ func _input(event: InputEvent) -> void:
 
 
 func pause_game():
-	AudioManager.cancel_2_player.play()
+	AudioManager.open_menu_player.play()
 	get_tree().paused = true
 	show()
 	resume_button.grab_focus()
 
 
 func resume_game() -> void:
-	AudioManager.popup_close_player.play()
+	AudioManager.close_menu_player.play()
 	hide()
 	get_tree().paused = false
 
@@ -109,7 +109,7 @@ func quit_game() -> void:
 
 
 func _on_settings_back_button_pressed() -> void:
-	AudioManager.popup_close_player.play()
+	AudioManager.close_menu_player.play()
 	AudioManager.save_settings()
 	settings_container.hide()
 	pause_menu_container.show()
@@ -131,8 +131,8 @@ func _on_sfx_slider_value_changed(value: float) -> void:
 
 
 func _on_button_hover() -> void:
-	AudioManager.cancel_1_player.play()
+	AudioManager.button_hover_player.play()
 
 
 func _on_button_click() -> void:
-	AudioManager.select_player.play()
+	AudioManager.button_click_player.play()

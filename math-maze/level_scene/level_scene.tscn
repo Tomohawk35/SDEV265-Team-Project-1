@@ -2,12 +2,19 @@
 
 [ext_resource type="Script" uid="uid://dk5mr42u682iy" path="res://level_scene/level_scene.gd" id="1_cueum"]
 [ext_resource type="TileSet" uid="uid://2du863u53bp7" path="res://data/tile_set.tres" id="2_0j14v"]
+[ext_resource type="AudioStream" uid="uid://c32nywqbbp5pv" path="res://assets/sfx/coffee_valen_bat/steps.wav" id="2_qno45"]
+[ext_resource type="AudioStream" uid="uid://yexed0v04fs2" path="res://assets/sfx/coffee_valen_bat/notso_confirm.wav" id="3_lsv14"]
+[ext_resource type="AudioStream" uid="uid://dob5cua87gv4n" path="res://assets/sfx/coffee_valen_bat/evil_laugh.wav" id="3_o4p60"]
 [ext_resource type="PackedScene" uid="uid://7chcgsna0c8l" path="res://entities/ui/lives_overlay.tscn" id="4_0j14v"]
+[ext_resource type="AudioStream" uid="uid://d1k0ajktm2yr4" path="res://assets/sfx/coffee_valen_bat/laser_gun.wav" id="4_o6iaa"]
 [ext_resource type="PackedScene" uid="uid://ck14sfy1cvlos" path="res://entities/ui/key_overlay.tscn" id="5_7eacs"]
+[ext_resource type="AudioStream" uid="uid://dl5hmjdraq3wb" path="res://assets/sfx/coffee_valen_bat/cancel.wav" id="5_jv1pw"]
 [ext_resource type="PackedScene" uid="uid://dan15bjrk3vk2" path="res://door/math_popup.tscn" id="5_qno45"]
+[ext_resource type="AudioStream" uid="uid://bj14156d42iuq" path="res://assets/sfx/coffee_valen_bat/crunch.wav" id="6_2k7tb"]
 [ext_resource type="Theme" uid="uid://d3r512v2opsno" path="res://data/game_ui_theme.tres" id="6_7eacs"]
 [ext_resource type="PackedScene" uid="uid://cf7kicc6qrmgb" path="res://entities/ui/score_overlay.tscn" id="6_ftmae"]
 [ext_resource type="PackedScene" uid="uid://ciojls3dx6a4u" path="res://entities/ui/pause_menu.tscn" id="6_o4p60"]
+[ext_resource type="AudioStream" uid="uid://dnn180qi3ptkt" path="res://assets/sfx/coffee_valen_bat/powerup.wav" id="7_3beiv"]
 
 [node name="LevelScene" type="Node2D" unique_id=1490699729 node_paths=PackedStringArray("tile_map_layer", "object_layer", "camera_2d")]
 y_sort_enabled = true
@@ -15,6 +22,55 @@ script = ExtResource("1_cueum")
 tile_map_layer = NodePath("TileMapLayer")
 object_layer = NodePath("ObjectLayer")
 camera_2d = NodePath("Camera2D")
+
+[node name="StepsPlayer" type="AudioStreamPlayer" parent="." unique_id=1649246592]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("2_qno45")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="KeyPickupPlayer" type="AudioStreamPlayer" parent="." unique_id=2011276129]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("3_lsv14")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="DoorOpenPlayer" type="AudioStreamPlayer" parent="." unique_id=304495746]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("4_o6iaa")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="DoorLockedPlayer" type="AudioStreamPlayer" parent="." unique_id=1012631198]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("5_jv1pw")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="WallBumpPlayer" type="AudioStreamPlayer" parent="." unique_id=1137780591]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("6_2k7tb")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="LevelCompletePlayer" type="AudioStreamPlayer" parent="." unique_id=72521438]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("7_3beiv")
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="GameOverPlayer" type="AudioStreamPlayer" parent="." unique_id=1335940620]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("3_o4p60")
+max_polyphony = 2
+bus = &"SFX"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1973825354]
 z_index = -1

@@ -11,12 +11,11 @@ var bgm_volume : float = 100.0
 var sfx_volume : float = 100.0
 
 @onready var bgm_player: AudioStreamPlayer = $BGMPlayer
-@onready var cancel_1_player: AudioStreamPlayer = $Cancel1Player
-@onready var cancel_2_player: AudioStreamPlayer = $Cancel2Player
-@onready var error_player: AudioStreamPlayer = $ErrorPlayer
-@onready var popup_close_player: AudioStreamPlayer = $PopupClosePlayer
-@onready var popup_open_player: AudioStreamPlayer = $PopupOpenPlayer
-@onready var select_player: AudioStreamPlayer = $SelectPlayer
+
+@onready var button_hover_player: AudioStreamPlayer = $ButtonHoverPlayer
+@onready var button_click_player: AudioStreamPlayer = $ButtonClickPlayer
+@onready var open_menu_player: AudioStreamPlayer = $OpenMenuPlayer
+@onready var close_menu_player: AudioStreamPlayer = $CloseMenuPlayer
 
 func _ready() -> void:
 	load_settings()
