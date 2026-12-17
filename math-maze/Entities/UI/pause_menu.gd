@@ -70,7 +70,6 @@ func _input(event: InputEvent) -> void:
 			resume_game()
 		else:
 			pause_game()
-
 		get_viewport().set_input_as_handled()
 
 

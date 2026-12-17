@@ -385,13 +385,6 @@ func _on_submit():
 	timer.stop()
 	var player_answer : int = int(answer_input.text)
 	_display_results(player_answer)
-	#if player_answer == correct_answer:
-		#answer_correct_player.play()
-		#question_answered.emit(true)
-	#else:
-		#answer_incorrect_player.play()
-		#question_answered.emit(false)
-	#hide()
 
 
 func _display_results(player_answer: int) -> void:
@@ -401,13 +394,11 @@ func _display_results(player_answer: int) -> void:
 		answer_correct_player.play()
 		results_label.text = "Correct! The answer is %s" % correct_answer
 		continue_button.pressed.connect(_on_continue_button_pressed.bind(true))
-		#question_answered.emit(true)
 	else:
 		answer_incorrect_player.play()
 		results_label.text = "Incorrect! The answer is %s" % correct_answer
 		continue_button.pressed.connect(_on_continue_button_pressed.bind(false))
 	continue_button.grab_focus.call_deferred()
-		#question_answered.emit(false)
 
 
 func _on_continue_button_pressed(is_correct: bool) -> void:

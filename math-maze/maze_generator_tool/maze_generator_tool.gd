@@ -54,6 +54,7 @@ var guaranteed_keys_per_zone : int = 1
 @onready var place_monsters_button: Button = %PlaceMonstersButton
 
 func _ready() -> void:
+	AudioManager.bgm_player.stop()
 	difficulty_label.text = str(difficulty)
 	generate_button.pressed.connect(generate_full_maze)
 	up_difficulty_button.pressed.connect(_on_up_difficulty_button_pressed)
