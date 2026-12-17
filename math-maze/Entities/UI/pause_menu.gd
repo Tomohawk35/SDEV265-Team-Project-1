@@ -100,6 +100,7 @@ func _on_settings_button_pressed() -> void:
 
 func _on_main_menu_button_pressed() -> void:
 	# AudioManager.select_player.play()
+	get_tree().paused = false
 	GameManager.return_to_main_menu()
 
 
