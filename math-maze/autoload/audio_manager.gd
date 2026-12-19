@@ -6,7 +6,7 @@ const MASTER_BUS : String = "Master"
 const BGM_BUS : String = "BGM"
 const SFX_BUS : String = "SFX"
 
-var master_volume : float = 100.0
+var master_volume : float = 50.0
 var bgm_volume : float = 100.0
 var sfx_volume : float = 100.0
 
