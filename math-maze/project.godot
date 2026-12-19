@@ -32,8 +32,8 @@ AudioManager="*uid://d1frk6x7qa0rx"
 window/size/viewport_width=480
 window/size/viewport_height=270
 window/size/mode=3
-window/size/window_width_override=960
-window/size/window_height_override=540
+window/size/window_width_override=1440
+window/size/window_height_override=810
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
@@ -97,4 +97,5 @@ debug={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.18039216, 0.105882354, 0.18431373, 1)
