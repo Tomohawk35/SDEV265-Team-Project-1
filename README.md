@@ -27,3 +27,6 @@ The game can be downloaded from the project’s GitHub repository. Follow the st
 The player can use the standard WASD or UP-DOWN-LEFT-RIGHT controls for movement within the maze. Move through the maze, find keys to unlock doors, and get to the exit to move to the next level. 
 
 There are 10 levels in total. How fast can you complete it?
+
+## Web Hosting
+The project is also hosted on itch.io where you can play the game in your web browser. You can find it at https://tyler13ho.itch.io/math-maze 
