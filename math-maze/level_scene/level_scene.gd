@@ -90,13 +90,15 @@ func _input(event: InputEvent) -> void:
 		var new_pos : Vector2i = current_position + Vector2i.RIGHT
 		attempt_move(new_pos)
 		get_viewport().set_input_as_handled()
-	# elif event.is_action_pressed("debug"):
-	# 	time_active = false
-	# 	GameManager.run_data.get_level_data().store_time(time_elapsed)
-	# 	GameManager.next_level()
+	#elif event.is_action_pressed("debug"):
+		#time_active = false
+		#GameManager.run_data.get_level_data().store_time(time_elapsed)
+		#GameManager.next_level()
 
 
 func attempt_move(new_pos: Vector2i) -> void:
+	if GameManager.run_data.lives <= 0:
+		return
 	if new_pos.x < 0 or new_pos.y < 0:
 		print("Out of bounds")
 		return
@@ -136,9 +138,6 @@ func attempt_move(new_pos: Vector2i) -> void:
 				move_to(new_pos)
 				time_active = false
 				_show_level_recap()
-				#GameManager.run_data.get_level_data().store_time(time_elapsed)
-				#level_complete_player.finished.connect(GameManager.next_level)
-				#GameManager.next_level()
 			else:
 				door_locked_player.play()
 		
@@ -235,10 +234,6 @@ func _on_no_lives_left() -> void:
 	game_over_player.play()
 	game_over_player.finished.connect(GameManager.game_over)
 
-
-#func _on_resume_game() -> void:
-	#current_state = States.PLAYING
-	#pause_menu.hide()
 
 func _show_level_recap() -> void:
 	level_complete_player.play()
