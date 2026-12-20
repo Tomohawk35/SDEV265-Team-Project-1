@@ -24,6 +24,8 @@ All project documentation can be found in the GitHub repository under the **proj
 - Requirements Document
 - Risk Assessment
 - Final Presentation
+- Project Plan
+- Testing Evidence
 
 ## Installation Instructions
 The game can be downloaded from the project’s GitHub repository. Follow the steps below to download the game and launch Math Maze on your computer.
