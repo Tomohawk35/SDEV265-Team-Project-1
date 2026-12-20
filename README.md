@@ -12,6 +12,19 @@ Group Project for SDEV265
 ## Overview
 This project was created for the SDEV265 course at Ivy Tech. The goal was to create an educational game for kids aimed at improving problem solving and math skills.
 
+The project was created using Godot version 4.7.2.
+
+## Documentation
+All project documentation can be found in the GitHub repository under the **project_docs** folder, including the following:
+- DevOps Tool Chain
+- Feasibility Study
+- Design Document
+- Implementation Plan
+- User Documentation
+- Requirements Document
+- Risk Assessment
+- Final Presentation
+
 ## Installation Instructions
 The game can be downloaded from the project’s GitHub repository. Follow the steps below to download the game and launch Math Maze on your computer.
 
